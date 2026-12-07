@@ -153,6 +153,30 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .esg .c.on{opacity:1;transform:scale(1.04)}
 .esg text{font-weight:900;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 
+/* gallery */
+.gallery{padding:100px 0;background:#fff}
+.gnote{margin:20px 0 0;text-align:center;font-size:17px;color:var(--sub)}
+.gal{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
+.gal li{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.gal.in li{opacity:1;transform:none}
+.gal.in li:nth-child(2){transition-delay:.08s}.gal.in li:nth-child(3){transition-delay:.16s}.gal.in li:nth-child(4){transition-delay:.24s}
+.gal.in li:nth-child(5){transition-delay:.32s}.gal.in li:nth-child(6){transition-delay:.4s}.gal.in li:nth-child(7){transition-delay:.48s}.gal.in li:nth-child(8){transition-delay:.56s}
+.gal li:first-child{grid-column:span 2;grid-row:span 2}
+.gal li:nth-child(2){grid-column:span 2}
+.gi{appearance:none;border:0;padding:0;margin:0;width:100%;height:100%;position:relative;overflow:hidden;border-radius:10px;cursor:zoom-in;display:block;background:#e6e3dc}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gi:hover img,.gi:focus-visible img{transform:scale(1.05)}
+.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;background:linear-gradient(transparent,rgba(14,30,61,.88));color:#fff;font-size:14px;font-weight:600;text-align:left;line-height:1.4}
+.gal li:first-child .cap{font-size:17px;padding:40px 20px 16px}
+#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible}
+#lb::backdrop{background:rgba(8,14,30,.88)}
+#lb figure{margin:0}
+#lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:8px;display:block}
+#lb figcaption{margin-top:12px;color:#fff;text-align:center;font-size:16px;font-weight:600}
+.lbx,.lbn{position:absolute;appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lbx{top:-60px;right:0}
+.lbn{top:calc(50% - 40px)}.lbn.prev{left:-64px}.lbn.next{right:-64px}
+
 /* process */
 .process{background:var(--navy);color:#fff;padding:96px 0}
 .process .bar{background:var(--sand)}
@@ -230,6 +254,11 @@ footer a{color:#fff;text-decoration:none}
   .hero .wrap{padding-top:96px;padding-bottom:110px}
   nav{gap:8px 16px;font-size:14px}
   .quote{font-size:23px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px;gap:8px}
+  .gi .cap{font-size:12px;padding:22px 10px 8px}
+  .gal li:first-child .cap{font-size:15px}
+  .lbn.prev{left:6px}.lbn.next{right:6px}
+  .lbx{top:-56px;right:6px}
   .body{grid-template-columns:minmax(0,1fr);gap:10px}
   .body svg{max-width:210px}
   .sasang .say{text-align:center}
@@ -245,7 +274,7 @@ footer a{color:#fff;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .ennea .line{stroke-dashoffset:0}
-  .step,.arr{opacity:1;transform:none}
+  .step,.arr,.gal li{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -258,6 +287,7 @@ footer a{color:#fff;text-decoration:none}
 <nav id="menu" aria-label="주 메뉴">
 <a href="#about">강사 소개</a>
 <a href="#program">프로그램</a>
+<a href="#gallery">강의 현장</a>
 <a href="#process">진행 순서</a>
 <a class="btn" href="#contact">강의 의뢰</a>
 </nav>
@@ -447,6 +477,30 @@ footer a{color:#fff;text-decoration:none}
 </div>
 </section>
 
+<section id="gallery" class="gallery">
+<div class="wrap">
+<h2 class="sec">강의 · 활동 현장</h2><div class="bar"></div>
+<p class="gnote">경주시환경교육센터와 함께한 교육 현장입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+<ul class="gal">
+<li><button class="gi" data-i="0"><img src="g/01.jpg" alt="기후위기 환경교육 강의 · 2026" loading="lazy"><span class="cap">기후위기 환경교육 강의 · 2026</span></button></li>
+<li><button class="gi" data-i="1"><img src="g/02.jpg" alt="환경교육 강사 역량강화 연수 · 제주 2026" loading="lazy"><span class="cap">환경교육 강사 역량강화 연수 · 제주 2026</span></button></li>
+<li><button class="gi" data-i="2"><img src="g/03.jpg" alt="경주시 환경교육강사 역량강화교육 · 2024" loading="lazy"><span class="cap">경주시 환경교육강사 역량강화교육 · 2024</span></button></li>
+<li><button class="gi" data-i="3"><img src="g/04.jpg" alt="청정마을 가꾸기 · 경로당 환경교육" loading="lazy"><span class="cap">청정마을 가꾸기 · 경로당 환경교육</span></button></li>
+<li><button class="gi" data-i="4"><img src="g/05.jpg" alt="멸종위기종 보드게임 · 찾아가는 환경교육" loading="lazy"><span class="cap">멸종위기종 보드게임 · 찾아가는 환경교육</span></button></li>
+<li><button class="gi" data-i="5"><img src="g/06.jpg" alt="원두숲 생태 탐방" loading="lazy"><span class="cap">원두숲 생태 탐방</span></button></li>
+<li><button class="gi" data-i="6"><img src="g/07.jpg" alt="경주시 · 경주교육지원청 업무협약 · 2025" loading="lazy"><span class="cap">경주시 · 경주교육지원청 업무협약 · 2025</span></button></li>
+<li><button class="gi" data-i="7"><img src="g/08.jpg" alt="제4회 경상북도 환경교육 한마당 · 2026" loading="lazy"><span class="cap">제4회 경상북도 환경교육 한마당 · 2026</span></button></li>
+</ul>
+</div>
+</section>
+
+<dialog id="lb" aria-label="사진 크게 보기">
+<button class="lbx" aria-label="닫기">×</button>
+<button class="lbn prev" aria-label="이전 사진">‹</button>
+<figure><img alt=""><figcaption></figcaption></figure>
+<button class="lbn next" aria-label="다음 사진">›</button>
+</dialog>
+
 <section id="process" class="process">
 <div class="wrap">
 <h2 class="sec">진행 순서</h2><div class="bar"></div>
@@ -571,6 +625,16 @@ tour(gv,['E','S','G','Q'],pickG);
 // svg groups are not focusable: make them keyboard-reachable
 document.querySelectorAll('.pt,.node,.c').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}})});
+
+// gallery: reveal on scroll, open large in a dialog
+const gal=document.querySelector('.gal'),lb=document.getElementById('lb'),gis=[...document.querySelectorAll('.gi')];let gi=0;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){gal.classList.add('in');o.disconnect()}},{threshold:.15}).observe(gal);
+function showG(i){gi=(i+gis.length)%gis.length;const im=gis[gi].querySelector('img');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('figcaption').textContent=im.alt}
+gis.forEach((b,i)=>b.addEventListener('click',()=>{showG(i);lb.showModal()}));
+lb.querySelector('.prev').addEventListener('click',()=>showG(gi-1));lb.querySelector('.next').addEventListener('click',()=>showG(gi+1));
+lb.querySelector('.lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showG(gi-1);if(e.key==='ArrowRight')showG(gi+1)});
 
 // process: play once when scrolled into view
 const steps=document.querySelector('.steps');
