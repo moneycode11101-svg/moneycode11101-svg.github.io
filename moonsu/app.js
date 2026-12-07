@@ -48,11 +48,20 @@ function pickS(k){const [n,sum,big,small,kw]=ST[k];
 sv.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pickS(b.dataset.k)));
 pickS('tay');
 
-// ai flow
-const AS=[['① 업무 진단','부서별로 반복되는 일과 시간이 새는 곳을 찾습니다.'],['② 도입 설계','기관 규모와 보안 기준에 맞는 AI 도구와 쓰는 방법을 고릅니다.'],['③ 실습 교육','문서 · 보고서 · 자료 정리를 직원이 직접 해 보며 익힙니다.'],['④ 현장 정착','잘 쓰는 사례를 모아 사내에 퍼뜨리고 다음 업무로 넓힙니다.']];
+// ai: one everyday office task asked of an AI, then checked by a person (times are examples)
+const AS=[['작년 환경교육 실적 자료로 1쪽짜리 결과 보고서 초안 써 줘',['추진 개요','주요 실적 (횟수 · 인원)','잘된 점과 아쉬운 점','내년 계획'],'혼자 3시간','AI와 40분'],
+  ['회의 녹음 내용을 결정 사항과 담당자별 할 일로 정리해 줘',['결정 사항 3건','담당자별 할 일 5건','다음 회의 일정'],'혼자 1시간','AI와 10분'],
+  ['이 민원에 규정 근거를 넣어 정중한 답변 초안 써 줘',['인사와 민원 요지','관련 조례 · 규정 근거','처리 방법과 담당 부서'],'혼자 40분','AI와 10분'],
+  ['부서별 예산 집행표에서 집행률이 낮은 사업만 골라 줘',['집행률 50% 미만 사업 4건','사업별 남은 예산','부서별 합계'],'혼자 2시간','AI와 15분']];
 const av=document.querySelector('[data-viz="ai"]');
-function pickA(i){av.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x.dataset.s===i));say(av,`<b>${AS[i][0]}</b><br>${AS[i][1]}`)}
-av.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>pickA(n.dataset.s)));
+function pickA(i){const [q,a,t0,t1]=AS[i],w=av.querySelector('.win');
+  av.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===i));
+  w.querySelector('.me').textContent=q;
+  w.querySelector('.ai').innerHTML='<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  w.classList.remove('play');void w.offsetWidth;w.classList.add('play');
+  say(av,`<span class="t"><s>${t0}</s> → ${t1}</span> · 초안은 AI가, 확인과 판단은 사람이<small>예시 · 업무와 기관에 따라 다릅니다</small>`)}
+av.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pickA(b.dataset.k)));
+pickA('0');
 
 // esg
 const EG={E:['E · 환경','탄소중립, 자원순환, 수질 · 대기 관리. 환경설비를 34년 운영한 경험으로 현장의 언어로 풀어 냅니다.'],S:['S · 사회','안전, 사람 중심의 조직문화, 지역사회와 함께하는 활동을 다룹니다.'],G:['G · 지배구조','투명한 의사결정과 윤리경영, ESG 공시의 기본을 다룹니다.'],Q:['QSS 현장 혁신','포스코의 현장 혁신 방법. 낭비를 찾아 줄이고, 현장 사람이 스스로 개선하게 만듭니다.']};
@@ -61,23 +70,23 @@ function pickG(e){gv.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x
 gv.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>pickG(c.dataset.e)));
 
 // auto tour: while a picture is on screen and untouched, step through its items so visitors see it is alive
-function tour(v,keys,pick){
+function tour(v,keys,pick,ms=2800){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let i=0,timer=null,stopped=false;
   const step=()=>{if(!v.closest('.panel').hidden)pick(keys[i++%keys.length])};
   const stop=()=>{stopped=true;clearInterval(timer)};
   v.addEventListener('pointerdown',stop,{once:true});v.addEventListener('keydown',stop,{once:true});
   new IntersectionObserver(es=>{
-    if(es[0].isIntersecting&&!stopped&&!timer){step();timer=setInterval(step,2800)}
+    if(es[0].isIntersecting&&!stopped&&!timer){step();timer=setInterval(step,ms)}
     else if(!es[0].isIntersecting){clearInterval(timer);timer=null}
   },{threshold:.5}).observe(v);
 }
 tour(ev,['1','2','3','4','5','6','7','8','9'],pickE);
 tour(sv,['tay','soy','tae','soe'],pickS);
-tour(av,['0','1','2','3'],pickA);
+tour(av,['0','1','2','3'],pickA,5200);
 tour(gv,['E','S','G','Q'],pickG);
 // svg groups are not focusable: make them keyboard-reachable
-document.querySelectorAll('.pt,.node,.c').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
+document.querySelectorAll('.pt,.c').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}})});
 }
 
