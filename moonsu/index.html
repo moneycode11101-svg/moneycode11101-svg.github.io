@@ -6,290 +6,19 @@
 <title>이문수 | 현장 혁신 · 교육 컨설턴트</title>
 <meta name="description" content="포스코 34년 현장 혁신과 교육. 한국형 에니어그램, 사상체질과 건강, AI 활용 경영혁신, ESG 강의와 컨설팅.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-:root{--navy:#0e1e3d;--navy2:#23345a;--sand:#c3b196;--sand-ink:#8a7a5f;--paper:#f9f9f9;--line:#d9d4c9;--ink:#1a1a1a;--sub:#3d3c38;--mute:#5b5a55;
-  --gut:#9a7b4f;--heart:#0e1e3d;--head:#5d7397}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6}
-a{color:var(--navy)}
-img{max-width:100%;display:block}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-h2.sec{margin:0;font-size:30px;font-weight:700;text-align:center}
-.bar{width:40px;height:3px;background:var(--sand);margin:16px auto 0}
-.btn{display:inline-block;text-decoration:none;padding:15px 24px;border-radius:6px;font-size:16px;font-weight:700;background:var(--navy);color:#fff}
-.btn.light{background:#fff;color:var(--navy)}
-.btn.kakao{background:#fee500;color:#191919}
-
-/* header */
-header{border-bottom:1px solid #e6e3dc;background:#fff;position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.brand b{font-size:22px;font-weight:900}.brand span{font-size:14px;color:var(--mute);font-weight:500}
-#menu{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
-#menu a{text-decoration:none}
-#menu .btn{padding:10px 20px;font-size:15px;border-radius:999px;color:#fff}
-.menu-btn{display:none;appearance:none;border:0;background:none;width:44px;height:44px;margin-right:-10px;cursor:pointer;align-items:center;justify-content:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:var(--navy);position:relative;transition:transform .2s}
-.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
-.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
-.menu-btn[aria-expanded="true"] span{background:transparent}
-.menu-btn[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
-.mbar{display:none}
-
-/* hero */
-.hero{position:relative;overflow:hidden;background:#1d1b19}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 35%}
-.hero::after{content:"";position:absolute;inset:0;background:rgba(14,30,61,.58)}
-.hero .wrap{position:relative;z-index:1;padding-top:150px;padding-bottom:170px}
-.hero .kicker{margin:0 0 20px;font-size:16px;font-weight:700;color:var(--sand)}
-.hero h1{margin:0;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.02em}
-.hero p.lead{margin:28px 0 0;max-width:640px;font-size:18px;line-height:1.8;color:#e9e6df}
-.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-
-/* about */
-.about{padding:100px 0}
-.about .cols{margin-top:60px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
-.about .photo{flex:1 1 300px;max-width:380px}
-.about .photo img{width:100%;height:auto;aspect-ratio:705/860;object-fit:cover;background:#e6e3dc}
-.about .photo .nm{margin:20px 0 0;font-size:26px;font-weight:900;color:var(--navy)}
-.about .photo .rl{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.about .text{flex:1 1 480px;min-width:0}
-.quote{margin:0;font-size:28px;font-weight:700;line-height:1.55;color:var(--navy)}
-.about .text>p.body{margin:20px 0 0;font-size:17px;line-height:1.85;color:var(--sub)}
-.box{margin-top:16px;border:1px solid var(--line)}
-.box:first-of-type{margin-top:36px}
-.box h3{margin:0;padding:12px 20px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
-.career{list-style:none;margin:0;padding:20px;display:flex;flex-direction:column;gap:14px;font-size:16px}
-.career li{display:flex;flex-wrap:wrap;gap:4px 20px}
-.career .yr{flex:0 0 140px;color:var(--sand-ink);font-weight:700}
-.career .what{flex:1 1 240px}
-.certs{list-style:none;margin:0;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;font-size:16px}
-
-/* programs */
-.programs{background:var(--sand);padding:100px 0}
-.programs h2.sec{color:var(--navy)}.programs .bar{background:var(--navy)}
-.programs .note{margin:20px 0 0;text-align:center;font-size:17px;color:#2b2a26}
-.tabs{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tab{appearance:none;border:0;cursor:pointer;text-align:left;padding:18px 20px;background:rgba(255,255,255,.45);color:var(--navy);font:inherit;border-radius:6px 6px 0 0;transition:background .2s}
-.tab small{display:block;font-size:13px;font-weight:700;color:var(--sand-ink)}
-.tab b{display:block;margin-top:2px;font-size:18px;font-weight:900}
-.tab:hover{background:rgba(255,255,255,.7)}
-.tab[aria-selected="true"]{background:#fff}
-.panel{background:#fff;padding:44px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
-.panel[hidden]{display:none}
-.panel{row-gap:28px}
-.ph{grid-column:1/-1;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.panel h3{margin:0;font-size:28px;font-weight:900;color:var(--navy)}
-.panel .sub{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.qs{margin:0;font-size:18px;font-weight:700;line-height:1.75}
-.qs p{margin:0}
-.topic{margin-top:24px;border:1px solid var(--line)}
-.topic h4{margin:0;padding:10px 16px;background:#f4f1ea;font-size:14px;font-weight:700;color:var(--navy)}
-.topic ul{margin:0;padding:14px 16px 14px 34px;font-size:15px;line-height:1.8;color:var(--sub)}
-.how{margin:18px 0 0;font-size:15px;color:var(--sub)}.how b{color:var(--navy)}
-.viz{background:#f7f5f0;border-radius:8px;padding:24px}
-.viz .hint{margin:0 0 12px;font-size:13px;color:var(--mute)}
-.viz .cap{margin:10px 0 0;font-size:13px;color:var(--mute)}
-.say.flash{animation:flash .45s ease}
-@keyframes flash{from{opacity:.35}to{opacity:1}}
-.viz .say{margin:16px 0 0;min-height:78px;padding:14px 16px;background:#fff;border-left:0;border-radius:6px;font-size:15px;line-height:1.7;color:var(--sub)}
-.viz .say b{color:var(--navy)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-
-/* enneagram */
-.ennea svg{width:100%;height:auto;max-width:420px;margin:0 auto;display:block}
-.ennea .disc{fill:#fff}
-.ennea .ring{fill:none;stroke:#d9d4c9;stroke-width:2}
-.ennea .line{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1}
-.panel.show .ennea .line{animation:draw 1.6s ease forwards}
-.panel.show .ennea .line.hex{animation-delay:.5s}
-@keyframes draw{to{stroke-dashoffset:0}}
-.ennea .pt circle{stroke:#fff;stroke-width:4;transition:r .25s;filter:drop-shadow(0 2px 3px rgba(14,30,61,.25))}
-.ennea .pt text{font-size:18px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
-.ennea .pt.gut circle{fill:var(--gut)}.ennea .pt.heart circle{fill:var(--heart)}.ennea .pt.head circle{fill:var(--head)}
-.ennea .pt{cursor:pointer}
-.ennea .pt.on circle{r:16;stroke:#f4ead8;stroke-width:6}
-.ennea .pt.dim{opacity:.3}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:8px;font-size:13px;color:var(--mute)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
-
-/* sasang: one body, four organs that grow and shrink by type */
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:16px;font-weight:900;padding:12px 0;border-radius:999px;cursor:pointer;min-height:46px}
-.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
-.body svg{width:100%;max-width:240px;height:auto;margin:0 auto;display:block}
-.body .torso{fill:#fff;stroke:#d9d4c9;stroke-width:2;filter:drop-shadow(0 6px 10px rgba(14,30,61,.08))}
-.org{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.org path{transition:fill .4s}
-.body .airway{fill:none;stroke:#cfc8bb;stroke-width:4;stroke-linecap:round}
-.olab{fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:4px;font-size:14px;font-weight:900;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.org.big path{fill:var(--sand-ink)}.org.mid path{fill:var(--navy)}.org.small path{fill:#aab4c8}
-.org.big{transform:scale(1.18)}.org.mid{transform:scale(.88)}.org.small{transform:scale(.6)}
-.sasang .say{margin:0;min-height:0;padding:0;background:none}
-.sname{margin:0;font-size:34px;font-weight:900;color:var(--navy);line-height:1.2}
-.ssum{margin:6px 0 0;font-size:15px;color:var(--sand-ink);font-weight:700}
-.kw{display:flex;flex-direction:column;gap:6px;margin-top:14px}
-.kw span{display:inline-block;align-self:flex-start;background:#fff;border-radius:6px;padding:6px 12px;font-size:15px;font-weight:500;color:var(--ink)}
-.skey{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:13px;color:var(--mute)}
-.skey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-/* ai flow */
-.flow svg{width:100%;height:auto;display:block}
-.flow .node rect{fill:#fff;stroke:var(--navy);stroke-width:2;rx:10}
-.flow .node text{font-size:15px;font-weight:700;fill:var(--navy);text-anchor:middle;dominant-baseline:middle}
-.flow .node{cursor:pointer}
-.flow .node.on rect{fill:var(--navy)}.flow .node.on text{fill:#fff}
-.flow .track{fill:none;stroke:#cfc8bb;stroke-width:2;stroke-dasharray:6 6}
-.flow .dot{fill:var(--sand-ink)}
-.flow .arrow{fill:var(--navy)}
-
-/* esg */
-.esg svg{width:100%;max-width:400px;height:auto;margin:0 auto;display:block}
-.esg .c{cursor:pointer;opacity:.82;transition:opacity .2s,transform .3s;transform-origin:center;transform-box:fill-box}
-.esg .c.on{opacity:1;transform:scale(1.04)}
-.esg text{font-weight:900;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
-
-/* gallery */
-.gallery{padding:100px 0;background:#fff}
-.gnote{margin:20px 0 0;text-align:center;font-size:17px;color:var(--sub)}
-.gal{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
-.gal li{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.gal.in li{opacity:1;transform:none}
-.gal.in li:nth-child(2){transition-delay:.08s}.gal.in li:nth-child(3){transition-delay:.16s}.gal.in li:nth-child(4){transition-delay:.24s}
-.gal.in li:nth-child(5){transition-delay:.32s}.gal.in li:nth-child(6){transition-delay:.4s}.gal.in li:nth-child(7){transition-delay:.48s}.gal.in li:nth-child(8){transition-delay:.56s}
-.gal li:first-child{grid-column:span 2;grid-row:span 2}
-.gal li:nth-child(2){grid-column:span 2}
-.gi{appearance:none;border:0;padding:0;margin:0;width:100%;height:100%;position:relative;overflow:hidden;border-radius:10px;cursor:zoom-in;display:block;background:#e6e3dc}
-.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.gi:hover img,.gi:focus-visible img{transform:scale(1.05)}
-.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;background:linear-gradient(transparent,rgba(14,30,61,.88));color:#fff;font-size:14px;font-weight:600;text-align:left;line-height:1.4}
-.gal li:first-child .cap{font-size:17px;padding:40px 20px 16px}
-#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;overflow:visible}
-#lb::backdrop{background:rgba(8,14,30,.88)}
-#lb figure{margin:0}
-#lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:8px;display:block}
-#lb figcaption{margin-top:12px;color:#fff;text-align:center;font-size:16px;font-weight:600}
-.lbx,.lbn{position:absolute;appearance:none;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.lbx{top:-60px;right:0}
-.lbn{top:calc(50% - 40px)}.lbn.prev{left:-64px}.lbn.next{right:-64px}
-
-/* process */
-.process{background:var(--navy);color:#fff;padding:96px 0}
-.process .bar{background:var(--sand)}
-.steps{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,auto);align-items:start;justify-content:space-between}
-.step{width:170px;text-align:center;opacity:.35;transform:translateY(10px);transition:opacity .5s,transform .5s}
-.step .num{position:relative;width:72px;height:72px;margin:0 auto;border-radius:50%;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--sand);transition:background .5s,color .5s}
-.step h3{margin:16px 0 0;font-size:18px;font-weight:700}
-.step p{margin:8px 0 0;font-size:14px;line-height:1.65;color:#c9cfdc}
-.arr{align-self:start;margin-top:18px;opacity:.2;transition:opacity .5s}
-.arr svg{width:60px;height:28px;display:block}
-.arr path{fill:none;stroke:var(--sand);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.steps.go .step,.steps.go .arr{opacity:1;transform:none}
-.steps.go .step .num{background:var(--sand);color:var(--navy)}
-.step .num svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.step .num .no{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.steps.go>:nth-child(1){transition-delay:0s}.steps.go>:nth-child(1) .num{transition-delay:0s}
-.steps.go>:nth-child(2){transition-delay:.35s}
-.steps.go>:nth-child(3){transition-delay:.6s}.steps.go>:nth-child(3) .num{transition-delay:.6s}
-.steps.go>:nth-child(4){transition-delay:.95s}
-.steps.go>:nth-child(5){transition-delay:1.2s}.steps.go>:nth-child(5) .num{transition-delay:1.2s}
-.steps.go>:nth-child(6){transition-delay:1.55s}
-.steps.go>:nth-child(7){transition-delay:1.8s}.steps.go>:nth-child(7) .num{transition-delay:1.8s}
-.steps.go>:nth-child(8){transition-delay:2.15s}
-.steps.go>:nth-child(9){transition-delay:2.4s}.steps.go>:nth-child(9) .num{transition-delay:2.4s}
-
-/* contact */
-.contact{background:var(--paper);padding:100px 0}
-.card{background:var(--navy);color:#fff;border-radius:16px;padding:56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
-.card h2{margin:0;font-size:30px;font-weight:700}
-.card .bar{margin:16px 0 0}
-.card .intro{margin:20px 0 0;font-size:17px;line-height:1.8;color:#c9cfdc}
-.card .big{display:block;margin-top:28px;font-size:30px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:.01em}
-.card .big2{display:block;margin-top:4px;font-size:20px;font-weight:700;color:var(--sand);text-decoration:none}
-.card .stack{margin-top:28px;display:flex;flex-direction:column;gap:10px;max-width:360px}
-.card .btn{text-align:center;border-radius:999px}
-.btn.ghost{background:transparent;border:1px solid #4a5a7d;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:14px 24px}
-.ask{background:rgba(255,255,255,.07);border-radius:12px;padding:32px}
-.ask h3{margin:0;font-size:18px;font-weight:700}
-.ask ol{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:a}
-.ask li{counter-increment:a;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.6;color:#e3e6ee}
-.ask li::before{content:counter(a);flex:0 0 26px;height:26px;border-radius:50%;background:var(--sand);color:var(--navy);font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
-footer{background:#0b1730;color:#aab3c5}
-footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px}
-footer a{color:#fff;text-decoration:none}
-
-@media (max-width:900px){
-  .card{grid-template-columns:1fr;padding:36px 24px;gap:32px}
-  .card .big{font-size:26px}
-  .brand span{display:none}
-  .menu-btn{display:flex}
-  #menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 18px;border-bottom:1px solid #e6e3dc;box-shadow:0 8px 16px rgba(0,0,0,.06)}
-  #menu.open{display:flex}
-  #menu a{padding:14px 0;border-bottom:1px solid #f0ede6;font-size:16px}
-  #menu .btn{margin-top:14px;text-align:center;border-bottom:0}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
-  .mbar .btn{text-align:center;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-  body{padding-bottom:76px}
-  .panel{grid-template-columns:minmax(0,1fr);padding:32px 22px}
-  .ph{order:-2}
-  .panel>.viz{order:-1}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:0 24px}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto}
-  .viz{margin:0 -6px;padding:20px 18px}
-  .tabs{grid-template-columns:1fr 1fr}
-  .tab{border-radius:6px}
-  .steps{grid-template-columns:1fr;justify-items:center;gap:6px}
-  .step{width:min(320px,100%)}
-  .arr{margin:14px 0;height:64px;display:flex;align-items:center;justify-content:center}
-  .arr svg{transform:rotate(90deg)}
-  .steps{gap:0}
-}
-@media (max-width:600px){
-  .wrap{padding:0 20px}
-  .hero .wrap{padding-top:96px;padding-bottom:110px}
-  nav{gap:8px 16px;font-size:14px}
-  .quote{font-size:23px}
-  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px;gap:8px}
-  .gi .cap{font-size:12px;padding:22px 10px 8px}
-  .gal li:first-child .cap{font-size:15px}
-  .lbn.prev{left:6px}.lbn.next{right:6px}
-  .lbx{top:-56px;right:6px}
-  .body{grid-template-columns:minmax(0,1fr);gap:10px}
-  .body svg{max-width:210px}
-  .sasang .say{text-align:center}
-  .kw{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .kw span{align-self:auto}
-  .seg button{font-size:15px}
-  .about .cols{margin-top:40px;gap:32px}
-  .about .photo{flex:1 1 100%;max-width:none;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:center}
-  .about .photo img{grid-row:1/3;border-radius:8px}
-  .about .photo .nm{margin:0;align-self:end}
-  .about .photo .rl{margin:4px 0 0;align-self:start}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .ennea .line{stroke-dashoffset:0}
-  .step,.arr,.gal li{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
 <div class="wrap">
-<a class="brand" href="#top"><b>이문수</b><span>현장 혁신 · 교육 컨설턴트</span></a>
+<a class="brand" href="index.html"><b>이문수</b><span>현장 혁신 · 교육 컨설턴트</span></a>
 <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
 <nav id="menu" aria-label="주 메뉴">
-<a href="#about">강사 소개</a>
-<a href="#program">프로그램</a>
-<a href="#gallery">강의 현장</a>
-<a href="#process">진행 순서</a>
-<a class="btn" href="#contact">강의 의뢰</a>
+<a href="about.html">강사 소개</a>
+<a href="programs.html">프로그램</a>
+<a href="gallery.html">강의 현장</a>
+<a class="btn" href="contact.html">강의 의뢰</a>
 </nav>
 </div>
 </header>
@@ -302,245 +31,65 @@ footer a{color:#fff;text-decoration:none}
 <h1>사람을 알면<br>일이 바뀝니다</h1>
 <p class="lead">포스코 현장에서 34년 동안 혁신과 사내 교육을 맡았습니다. 이제 한국형 에니어그램과 사상체질로 사람을 읽고, AI와 ESG로 일하는 방식을 바꾸는 강의와 컨설팅을 합니다.</p>
 <div class="actions">
-<a class="btn" href="#about">강사 소개</a>
-<a class="btn" href="#contact">강의 의뢰</a>
-<a class="btn light" href="#program">프로그램 보기</a>
+<a class="btn" href="about.html">강사 소개</a>
+<a class="btn" href="contact.html">강의 의뢰</a>
+<a class="btn light" href="programs.html">프로그램 보기</a>
 </div>
 </div>
 </section>
 
-<section id="about" class="about">
+<section class="programs">
 <div class="wrap">
-<h2 class="sec">강사 소개</h2><div class="bar"></div>
-<div class="cols">
-<div class="photo">
+<h2 class="sec">이런 강의를 합니다</h2><div class="bar"></div>
+<ul class="pcards">
+<li class="pcard"><a href="programs.html#ennea"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22"/><path d="M28 6 L47 39 L9 39 Z"/><circle class="f" cx="28" cy="6" r="4"/></svg><div><h3>한국형 에니어그램</h3><p>아홉 가지 성격 유형으로 나와 동료를 이해하고 소통을 바꿉니다.</p></div><span class="go">자세히 보기 →</span></a></li>
+<li class="pcard"><a href="programs.html#sasang"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="11" r="6"/><path d="M15 50 V30 a13 13 0 0 1 26 0 V50"/><ellipse class="f" cx="28" cy="33" rx="6" ry="5"/></svg><div><h3>사상체질과 건강</h3><p>타고난 체질을 알고 몸과 마음을 돌보는 생활 습관을 만듭니다.</p></div><span class="go">자세히 보기 →</span></a></li>
+<li class="pcard"><a href="programs.html#ai"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 20 a16 16 0 0 1 28 -2 M42 36 a16 16 0 0 1 -28 2"/><path d="M42 10 V18 H34 M14 46 V38 H22"/><circle class="f" cx="28" cy="28" r="5"/></svg><div><h3>AI 활용 경영혁신</h3><p>반복 업무를 찾아 AI로 줄이고, 직원이 직접 써 보며 익힙니다.</p></div><span class="go">자세히 보기 →</span></a></li>
+<li class="pcard"><a href="programs.html#esg"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="17" r="10"/><circle cx="18" cy="35" r="10"/><circle cx="38" cy="35" r="10"/><circle class="f" cx="28" cy="29" r="4.5"/></svg><div><h3>ESG · 현장 혁신</h3><p>환경설비 34년 경험으로 ESG와 QSS 혁신을 현장의 말로 풉니다.</p></div><span class="go">자세히 보기 →</span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="intro2">
+<div class="wrap row">
 <img src="portrait.jpg" alt="이문수 강사 사진" width="705" height="860">
-<p class="nm">이문수</p>
-<p class="rl">현장 혁신 · 교육 컨설턴트</p>
-</div>
-<div class="text">
+<div>
+<p class="who">이문수 · 현장 혁신 · 교육 컨설턴트</p>
 <p class="quote">“혁신은 설비가 아니라<br>사람이 하는 일이었습니다.”</p>
-<p class="body">포스코에서 수질·대기 환경설비를 운영하며 사내 컨설턴트로 QSS 혁신과 교육을 이끌었습니다. 퇴직 뒤에는 대학 강단과 컨설팅 현장, 한국산업인력공단 직종 전문가로 일하며 현장에서 배운 것을 공공기관과 기업에 나누고 있습니다.</p>
-<div class="box">
-<h3>경력</h3>
-<ul class="career">
-<li><span class="yr">1985 – 2019</span><span class="what">㈜포스코 · 수질·대기 환경설비 운영, 사내 컨설팅(QSS 혁신·교육)</span></li>
-<li><span class="yr">2014 – 2018</span><span class="what">포항대학교 겸임교수 · QSS 개론</span></li>
-<li><span class="yr">2019 – 2022</span><span class="what">한여울 C&amp;C 대표 컨설턴트</span></li>
-<li><span class="yr">2023 – 현재</span><span class="what">한국산업인력공단 직종 전문가</span></li>
-<li><span class="yr">현재 소속</span><span class="what">경주시환경교육센터</span></li>
+<p class="body">포스코 환경설비 현장에서 사내 컨설턴트로 QSS 혁신과 교육을 이끌었습니다. 지금은 공공기관과 기업에서 강의하고 컨설팅합니다.</p>
+<ul class="facts">
+<li><b>34년</b><span>포스코 현장 혁신</span></li>
+<li><b>5년</b><span>포항대학교 겸임교수</span></li>
+<li><b>4가지</b><span>강의 프로그램</span></li>
 </ul>
-</div>
-<div class="box">
-<h3>자격 · 학력</h3>
-<ul class="certs">
-<li>평생교육사 2급 (교육부)</li>
-<li>ESG경영 컨설턴트</li>
-<li>AI POT 2급</li>
-<li>한국형 에니어그램 [자격명]</li>
-<li>숭실사이버대학교 교육학 졸업</li>
-</ul>
-</div>
-</div>
+<a class="link" href="about.html">강사 소개 자세히 보기 →</a>
 </div>
 </div>
 </section>
 
-<section id="program" class="programs">
-<div class="wrap">
-<h2 class="sec">프로그램 소개</h2><div class="bar"></div>
-<p class="note">눌러서 살펴보세요. 시간과 인원, 대상은 기관 일정에 맞춰 함께 정합니다.</p>
-
-<div class="tabs" role="tablist" aria-label="프로그램">
-<button class="tab" role="tab" id="t-ennea" aria-controls="p-ennea" aria-selected="true"><small>01</small><b>한국형 에니어그램</b></button>
-<button class="tab" role="tab" id="t-sasang" aria-controls="p-sasang" aria-selected="false" tabindex="-1"><small>02</small><b>사상체질과 건강</b></button>
-<button class="tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1"><small>03</small><b>AI 활용 경영혁신</b></button>
-<button class="tab" role="tab" id="t-esg" aria-controls="p-esg" aria-selected="false" tabindex="-1"><small>04</small><b>ESG · 현장 혁신</b></button>
-</div>
-
-<!-- 01 enneagram -->
-<div class="panel show" role="tabpanel" id="p-ennea" aria-labelledby="t-ennea">
-<div class="ph"><h3>한국형 에니어그램</h3>
-<p class="sub">성격유형 검사 · 상담 · 코칭 · 특강</p></div>
-<div class="ptext">
-<div class="qs"><p>왜 우리 팀은 같은 일로 자꾸 부딪힐까요?</p><p>부서원 한 사람 한 사람을 어떻게 이끌어야 할까요?</p></div>
-<div class="topic"><h4>강의 주제</h4><ul><li>9가지 성격유형 검사와 해석</li><li>유형으로 보는 소통과 갈등 관리</li><li>관리자를 위한 유형별 리더십</li><li>1:1 상담 · 코칭</li></ul></div>
-<p class="how"><b>운영 방식</b> · 특강 · 팀 워크숍 · 개인 상담</p>
-</div>
-<div class="viz ennea" data-viz="ennea">
-<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
-<svg viewBox="-24 -24 408 408" role="img" aria-label="에니어그램 도형: 원 위의 아홉 유형과 연결선">
-<circle class="disc" cx="180" cy="180" r="140"></circle><circle class="ring" cx="180" cy="180" r="140"></circle>
-<path class="line" pathLength="1" d="M180 40 L301.2 250 L58.8 250 Z"></path>
-<path class="line hex" pathLength="1" d="M270 72.8 L227.9 311.6 L317.9 155.7 L90 72.8 L132.1 311.6 L42.1 155.7 Z"></path>
-<g class="pt gut" data-t="9"><circle cx="180" cy="40" r="12"></circle><text x="180" y="6">9</text></g>
-<g class="pt gut" data-t="1"><circle cx="270" cy="72.8" r="12"></circle><text x="292" y="48">1</text></g>
-<g class="pt heart" data-t="2"><circle cx="317.9" cy="155.7" r="12"></circle><text x="348" y="150">2</text></g>
-<g class="pt heart" data-t="3"><circle cx="301.2" cy="250" r="12"></circle><text x="328" y="266">3</text></g>
-<g class="pt heart" data-t="4"><circle cx="227.9" cy="311.6" r="12"></circle><text x="240" y="342">4</text></g>
-<g class="pt head" data-t="5"><circle cx="132.1" cy="311.6" r="12"></circle><text x="120" y="342">5</text></g>
-<g class="pt head" data-t="6"><circle cx="58.8" cy="250" r="12"></circle><text x="32" y="266">6</text></g>
-<g class="pt head" data-t="7"><circle cx="42.1" cy="155.7" r="12"></circle><text x="12" y="150">7</text></g>
-<g class="pt gut" data-t="8"><circle cx="90" cy="72.8" r="12"></circle><text x="68" y="48">8</text></g>
-</svg>
-<div class="legend"><span><i style="background:var(--gut)"></i>장(본능) 8·9·1</span><span><i style="background:var(--heart)"></i>가슴(감정) 2·3·4</span><span><i style="background:var(--head)"></i>머리(사고) 5·6·7</span></div>
-<div class="chips" role="group" aria-label="유형 고르기">
-<button class="chip" data-t="1" aria-pressed="false">1 개혁자</button><button class="chip" data-t="2" aria-pressed="false">2 조력자</button><button class="chip" data-t="3" aria-pressed="false">3 성취자</button><button class="chip" data-t="4" aria-pressed="false">4 예술가</button><button class="chip" data-t="5" aria-pressed="false">5 사색가</button><button class="chip" data-t="6" aria-pressed="false">6 충성가</button><button class="chip" data-t="7" aria-pressed="false">7 낙천가</button><button class="chip" data-t="8" aria-pressed="false">8 지도자</button><button class="chip" data-t="9" aria-pressed="false">9 중재자</button>
-</div>
-<p class="say" aria-live="polite">사람은 저마다 움직이는 힘이 다릅니다. 아홉 유형은 머리·가슴·장 세 중심으로 나뉩니다.</p>
-</div>
-</div>
-
-<!-- 02 sasang -->
-<div class="panel" role="tabpanel" id="p-sasang" aria-labelledby="t-sasang" hidden>
-<div class="ph"><h3>사상체질과 건강</h3>
-<p class="sub">건강 특강</p></div>
-<div class="ptext">
-<div class="qs"><p>같은 음식을 먹어도 왜 몸은 다르게 반응할까요?</p><p>내 체질에 맞는 생활 습관은 무엇일까요?</p></div>
-<div class="topic"><h4>강의 주제</h4><ul><li>태양인 · 소양인 · 태음인 · 소음인 이해</li><li>체질별 음식과 생활 관리</li><li>성격유형과 함께 보는 마음과 몸</li></ul></div>
-<p class="how"><b>운영 방식</b> · 직원 건강 교육 · 평생교육 · 퇴직 준비 과정</p>
-</div>
-<div class="viz sasang" data-viz="sasang">
-<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
-<div class="seg" role="group" aria-label="체질 고르기">
-<button data-k="tay" aria-pressed="false">태양인</button><button data-k="soy" aria-pressed="false">소양인</button><button data-k="tae" aria-pressed="false">태음인</button><button data-k="soe" aria-pressed="false">소음인</button>
-</div>
-<div class="body">
-<svg viewBox="0 0 240 300" role="img" aria-label="몸 그림 위 폐·비·간·신 네 장부의 크기가 체질에 따라 바뀌는 그림">
-<circle class="torso" cx="120" cy="40" r="24"></circle>
-<path class="torso" d="M106 62 L134 62 L136 76 Q174 80 186 102 L196 168 Q198 182 188 186 L182 186 L177 152 L174 286 L66 286 L63 152 L58 186 L52 186 Q42 182 44 168 L54 102 Q66 80 104 76 Z"></path>
-<path class="airway" d="M120 84 L120 104 M120 104 L110 112 M120 104 L130 112"></path>
-<g class="org mid" data-o="폐"><path d="M116 100 C100 96 88 112 86 132 C84 148 92 156 106 154 C114 153 117 146 117 134 Z"></path><path d="M124 100 C140 96 152 112 154 132 C156 148 148 156 134 154 C126 153 123 146 123 134 Z"></path></g>
-<g class="org mid" data-o="간"><path d="M70 172 C72 160 94 158 120 164 C124 167 121 175 112 181 C99 191 82 195 74 189 C67 185 67 178 70 172 Z"></path></g>
-<g class="org mid" data-o="비"><path d="M136 168 C140 160 158 158 166 168 C174 178 170 196 156 200 C146 203 138 198 138 190 C138 184 144 182 148 184 C152 186 156 184 156 179 C156 172 146 170 140 174 C137 176 135 172 136 168 Z"></path></g>
-<g class="org mid" data-o="신"><path d="M100 220 C88 220 85 242 93 251 C99 257 108 253 108 245 C106 240 103 237 105 231 C107 225 105 220 100 220 Z"></path><path d="M140 220 C152 220 155 242 147 251 C141 257 132 253 132 245 C134 240 137 237 135 231 C133 225 135 220 140 220 Z"></path></g>
-<text class="olab" x="102" y="130">폐</text>
-<text class="olab" x="94" y="176">간</text>
-<text class="olab" x="156" y="186">비</text>
-<text class="olab" x="120" y="270">신</text>
-</svg>
-<div class="say" aria-live="polite"></div>
-</div>
-<div class="skey"><span><i style="background:var(--sand-ink)"></i>큰 장부</span><span><i style="background:#aab4c8"></i>작은 장부</span></div>
-</div>
-</div>
-<!-- 03 ai -->
-<div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
-<div class="ph"><h3>AI 활용 경영혁신</h3>
-<p class="sub">컨설팅 · 실습 교육 · AI POT 2급</p></div>
-<div class="ptext">
-<div class="qs"><p>AI, 우리 기관 업무에는 어디부터 쓸 수 있을까요?</p><p>보고서와 문서 작업 시간을 줄일 수 있을까요?</p></div>
-<div class="topic"><h4>강의 주제</h4><ul><li>업무 진단과 AI 도입 설계</li><li>문서 · 보고서 작성 AI 실습</li><li>관리자를 위한 AI 활용 리더십</li></ul></div>
-<p class="how"><b>운영 방식</b> · 실습형 교육 · 기관 맞춤 컨설팅</p>
-</div>
-<div class="viz flow" data-viz="ai">
-<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
-<svg viewBox="0 0 420 300" role="img" aria-label="AI 도입 네 단계가 원을 그리며 이어지는 그림">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
-<path id="loop" class="track" d="M210 46 C330 46 370 100 370 150 C370 200 330 254 210 254 C90 254 50 200 50 150 C50 100 90 46 210 46 Z"></path>
-<path d="M290 56 Q340 70 358 110" fill="none" stroke="#0e1e3d" stroke-width="2" marker-end="url(#ah)"></path>
-<path d="M358 192 Q340 232 290 244" fill="none" stroke="#0e1e3d" stroke-width="2" marker-end="url(#ah)"></path>
-<path d="M130 244 Q80 232 62 192" fill="none" stroke="#0e1e3d" stroke-width="2" marker-end="url(#ah)"></path>
-<path d="M62 110 Q80 70 130 56" fill="none" stroke="#0e1e3d" stroke-width="2" marker-end="url(#ah)"></path>
-<circle class="dot" r="6"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"></mpath></animateMotion></circle>
-<g class="node" data-s="0"><rect x="150" y="24" width="120" height="44"></rect><text x="210" y="46">① 업무 진단</text></g>
-<g class="node" data-s="1"><rect x="310" y="128" width="104" height="44"></rect><text x="362" y="150">② 도입 설계</text></g>
-<g class="node" data-s="2"><rect x="150" y="232" width="120" height="44"></rect><text x="210" y="254">③ 실습 교육</text></g>
-<g class="node" data-s="3"><rect x="6" y="128" width="104" height="44"></rect><text x="58" y="150">④ 현장 정착</text></g>
-<text x="210" y="142" text-anchor="middle" style="font-size:22px;font-weight:900;fill:#0e1e3d">AI</text>
-<text x="210" y="166" text-anchor="middle" style="font-size:13px;fill:#5b5a55">사람이 쓰게 만들기</text>
-</svg>
-<p class="say" aria-live="polite">도구를 들이는 것보다 직원이 실제로 쓰게 만드는 것이 혁신입니다. 네 단계를 돌며 자리 잡게 돕습니다.</p>
-</div>
-</div>
-
-<!-- 04 esg -->
-<div class="panel" role="tabpanel" id="p-esg" aria-labelledby="t-esg" hidden>
-<div class="ph"><h3>ESG · 현장 혁신</h3>
-<p class="sub">ESG경영 · 환경 교육 · QSS 혁신</p></div>
-<div class="ptext">
-<div class="qs"><p>ESG, 우리 조직은 무엇부터 해야 할까요?</p><p>현장의 낭비를 어떻게 찾아 줄일까요?</p></div>
-<div class="topic"><h4>강의 주제</h4><ul><li>ESG경영의 이해와 실천</li><li>환경설비 현장 경험으로 보는 환경 관리</li><li>포스코식 QSS 현장 혁신</li></ul></div>
-<p class="how"><b>운영 방식</b> · 특강 · 현장 진단 · 사내 강사 양성</p>
-</div>
-<div class="viz esg" data-viz="esg">
-<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
-<svg viewBox="0 0 400 360" role="img" aria-label="환경·사회·지배구조 세 원이 겹치고 가운데에 현장 혁신이 있는 그림">
-<g class="c" data-e="E"><circle cx="200" cy="120" r="100" fill="#9a7b4f" fill-opacity=".88"></circle><text x="200" y="88" fill="#fff" style="font-size:34px">E</text><text x="200" y="118" fill="#fff" style="font-size:15px">환경</text></g>
-<g class="c" data-e="S"><circle cx="135" cy="230" r="100" fill="#5d7397" fill-opacity=".88"></circle><text x="100" y="250" fill="#fff" style="font-size:34px">S</text><text x="100" y="280" fill="#fff" style="font-size:15px">사회</text></g>
-<g class="c" data-e="G"><circle cx="265" cy="230" r="100" fill="#0e1e3d" fill-opacity=".88"></circle><text x="300" y="250" fill="#fff" style="font-size:34px">G</text><text x="300" y="280" fill="#fff" style="font-size:15px">지배구조</text></g>
-<g class="c" data-e="Q"><circle cx="200" cy="196" r="42" fill="#c3b196" stroke="#fff" stroke-width="3"></circle><text x="200" y="189" fill="#0e1e3d" style="font-size:14px">QSS</text><text x="200" y="207" fill="#0e1e3d" style="font-size:12px">현장 혁신</text></g>
-</svg>
-<p class="say" aria-live="polite">ESG는 보고서가 아니라 현장에서 시작됩니다. 34년 환경설비 현장 경험으로 풀어 드립니다.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="gallery" class="gallery">
+<section class="gpre">
 <div class="wrap">
 <h2 class="sec">강의 · 활동 현장</h2><div class="bar"></div>
-<p class="gnote">경주시환경교육센터와 함께한 교육 현장입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
-<ul class="gal">
-<li><button class="gi" data-i="0"><img src="g/01.jpg" alt="기후위기 환경교육 강의 · 2026" loading="lazy"><span class="cap">기후위기 환경교육 강의 · 2026</span></button></li>
-<li><button class="gi" data-i="1"><img src="g/02.jpg" alt="환경교육 강사 역량강화 연수 · 제주 2026" loading="lazy"><span class="cap">환경교육 강사 역량강화 연수 · 제주 2026</span></button></li>
-<li><button class="gi" data-i="2"><img src="g/03.jpg" alt="경주시 환경교육강사 역량강화교육 · 2024" loading="lazy"><span class="cap">경주시 환경교육강사 역량강화교육 · 2024</span></button></li>
-<li><button class="gi" data-i="3"><img src="g/04.jpg" alt="청정마을 가꾸기 · 경로당 환경교육" loading="lazy"><span class="cap">청정마을 가꾸기 · 경로당 환경교육</span></button></li>
-<li><button class="gi" data-i="4"><img src="g/05.jpg" alt="멸종위기종 보드게임 · 찾아가는 환경교육" loading="lazy"><span class="cap">멸종위기종 보드게임 · 찾아가는 환경교육</span></button></li>
-<li><button class="gi" data-i="5"><img src="g/06.jpg" alt="원두숲 생태 탐방" loading="lazy"><span class="cap">원두숲 생태 탐방</span></button></li>
-<li><button class="gi" data-i="6"><img src="g/07.jpg" alt="경주시 · 경주교육지원청 업무협약 · 2025" loading="lazy"><span class="cap">경주시 · 경주교육지원청 업무협약 · 2025</span></button></li>
-<li><button class="gi" data-i="7"><img src="g/08.jpg" alt="제4회 경상북도 환경교육 한마당 · 2026" loading="lazy"><span class="cap">제4회 경상북도 환경교육 한마당 · 2026</span></button></li>
+<ul class="gp">
+<li><a class="gi" href="gallery.html"><img src="g/01.jpg" alt="기후위기 환경교육 강의 · 2026" loading="lazy"><span class="cap">기후위기 환경교육 강의 · 2026</span></a></li>
+<li><a class="gi" href="gallery.html"><img src="g/02.jpg" alt="환경교육 강사 역량강화 연수 · 제주 2026" loading="lazy"><span class="cap">환경교육 강사 역량강화 연수 · 제주 2026</span></a></li>
+<li><a class="gi" href="gallery.html"><img src="g/04.jpg" alt="청정마을 가꾸기 · 경로당 환경교육" loading="lazy"><span class="cap">청정마을 가꾸기 · 경로당 환경교육</span></a></li>
+<li><a class="gi" href="gallery.html"><img src="g/05.jpg" alt="멸종위기종 보드게임 · 찾아가는 환경교육" loading="lazy"><span class="cap">멸종위기종 보드게임 · 찾아가는 환경교육</span></a></li>
 </ul>
+<p class="center"><a class="link" href="gallery.html">현장 사진 더 보기 →</a></p>
 </div>
 </section>
 
-<dialog id="lb" aria-label="사진 크게 보기">
-<button class="lbx" aria-label="닫기">×</button>
-<button class="lbn prev" aria-label="이전 사진">‹</button>
-<figure><img alt=""><figcaption></figcaption></figure>
-<button class="lbn next" aria-label="다음 사진">›</button>
-</dialog>
-
-<section id="process" class="process">
+<section class="cta">
 <div class="wrap">
-<h2 class="sec">진행 순서</h2><div class="bar"></div>
-<ol class="steps">
-<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 4h4l2 5-3 2a12 12 0 0 0 4 4l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2"/></svg><span class="no">1</span></div><h3>문의</h3><p>전화나 메일로<br>편하게 연락 주세요</p></li>
-<li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 6h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-3-3h-4v-3"/></svg><span class="no">2</span></div><h3>협의</h3><p>대상 · 인원 · 일정과<br>기관의 고민을 듣습니다</p></li>
-<li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span class="no">3</span></div><h3>맞춤 설계</h3><p>기관에 맞춘 강의안과<br>교육 계획을 드립니다</p></li>
-<li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 4h18v11H3zM12 15v4M8 21h8"/><path d="M7 11l3-3 2 2 4-4"/></svg><span class="no">4</span></div><h3>강의 · 컨설팅</h3><p>현장 사례 중심으로<br>진행합니다</p></li>
-<li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span class="no">5</span></div><h3>결과 정리</h3><p>교육 결과와 후속 제안을<br>정리해 드립니다</p></li>
-</ol>
-</div>
-</section>
-
-<section id="contact" class="contact">
-<div class="wrap">
-<div class="card">
 <div>
-<h2>강의 의뢰</h2><div class="bar"></div>
-<p class="intro">특강, 워크숍, 컨설팅 모두 아래 연락처로 문의해 주세요. 확인하는 대로 연락드리고, 공문 첨부용 강사 프로필도 보내 드립니다.</p>
-<a class="big" href="tel:010-6304-4306">010-6304-4306</a>
-<a class="big2" href="mailto:nialjja@naver.com">nialjja@naver.com</a>
-<div class="stack">
-<a class="btn light" href="tel:010-6304-4306">전화로 문의하기</a>
-<a class="btn ghost" id="mailto" href="mailto:nialjja@naver.com">메일로 문의하기</a>
-<button class="btn ghost" id="copy" type="button">메일 주소 복사</button>
+<h2>강의 · 컨설팅 문의</h2>
+<p>대상과 인원, 일정에 맞춰 함께 정합니다.</p>
+<a class="tel" href="tel:010-6304-4306">010-6304-4306</a>
 </div>
-</div>
-<div class="ask">
-<h3>문의하실 때 알려 주시면 좋아요</h3>
-<ol>
-<li>기관명과 담당자 연락처</li>
-<li>교육 대상과 인원</li>
-<li>원하는 프로그램 (에니어그램 · 사상체질 · AI · ESG)</li>
-<li>희망 날짜와 시간, 기관의 고민</li>
-</ol>
-</div>
+<div class="acts">
+<a class="btn sand" href="contact.html">강의 의뢰하기</a>
+<a class="btn light" href="tel:010-6304-4306">전화 걸기</a>
 </div>
 </div>
 </section>
@@ -552,103 +101,7 @@ footer a{color:#fff;text-decoration:none}
 <span><a href="#top">맨 위로</a></span>
 </div>
 </footer>
-<div class="mbar"><a class="btn kakao" href="tel:010-6304-4306">전화 문의</a><a class="btn" href="#contact">강의 의뢰</a></div>
-
-<script>
-// tabs
-const tabs=[...document.querySelectorAll('.tab')];
-function openTab(t){
-  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
-    const p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('show',false);
-    if(on){void p.offsetWidth;p.classList.add('show')}});
-}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>openTab(t));
-  t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
-    const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();openTab(n)})});
-
-// caption under each picture, with a short fade so a change is noticed
-function say(v,html){const el=v.querySelector('.say');el.innerHTML=html;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
-
-// enneagram
-const ET={1:['개혁자','옳고 바르게 하려는 힘이 큽니다. 원칙과 책임을 중시합니다.'],2:['조력자','남을 돕고 관계를 돌보는 데서 힘을 얻습니다.'],3:['성취자','목표를 세우고 성과로 인정받고자 합니다.'],4:['예술가','자기다움과 깊은 감정을 소중히 여깁니다.'],5:['사색가','먼저 관찰하고 이해한 뒤에 움직입니다.'],6:['충성가','안전과 신뢰, 함께하는 소속을 중시합니다.'],7:['낙천가','새로운 경험과 즐거움을 찾아 나섭니다.'],8:['지도자','힘 있게 이끌고 약한 사람을 지킵니다.'],9:['중재자','평화와 조화를 지키려 합니다.']};
-const EC={1:'장(본능)',8:'장(본능)',9:'장(본능)',2:'가슴(감정)',3:'가슴(감정)',4:'가슴(감정)',5:'머리(사고)',6:'머리(사고)',7:'머리(사고)'};
-const ev=document.querySelector('[data-viz="ennea"]');
-function pickE(t){
-  ev.querySelectorAll('.pt').forEach(g=>{g.classList.toggle('on',g.dataset.t===t);g.classList.toggle('dim',g.dataset.t!==t)});
-  ev.querySelectorAll('.chip').forEach(c=>{const on=c.dataset.t===t;c.setAttribute('aria-pressed',on);
-    if(on){const r=c.parentNode;r.scrollTo({left:c.offsetLeft-r.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}});
-  say(ev,`<b>${t}유형 ${ET[t][0]}</b> · ${EC[t]} 중심<br>${ET[t][1]}`);
-}
-ev.querySelectorAll('.pt,.chip').forEach(el=>el.addEventListener('click',()=>pickE(el.dataset.t)));
-
-// sasang: Lee Je-ma's big/small organ pairs
-const ST={tay:['태양인','폐가 크고 간이 작다','폐','간',['앞으로 나아가는 힘','사람을 모음','아주 드문 체질']],
-  soy:['소양인','비위가 크고 신장이 작다','비','신',['날쌔고 활동적','열이 많은 편','일을 빨리 벌임']],
-  tae:['태음인','간이 크고 폐가 작다','간','폐',['묵직하고 꾸준함','잘 먹고 잘 견딤','체격이 큰 편']],
-  soe:['소음인','신장이 크고 비위가 작다','신','비',['꼼꼼하고 차분함','몸이 찬 편','소화를 살펴야 함']]};
-const sv=document.querySelector('[data-viz="sasang"]');
-function pickS(k){const [n,sum,big,small,kw]=ST[k];
-  sv.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
-  sv.querySelectorAll('.org').forEach(g=>{g.classList.remove('big','mid','small');g.classList.add(g.dataset.o===big?'big':g.dataset.o===small?'small':'mid')});
-  say(sv,`<p class="sname">${n}</p><p class="ssum">${sum}</p><div class="kw">${kw.map(w=>`<span>${w}</span>`).join('')}</div>`)}
-sv.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pickS(b.dataset.k)));
-pickS('tay');
-
-// ai flow
-const AS=[['① 업무 진단','부서별로 반복되는 일과 시간이 새는 곳을 찾습니다.'],['② 도입 설계','기관 규모와 보안 기준에 맞는 AI 도구와 쓰는 방법을 고릅니다.'],['③ 실습 교육','문서 · 보고서 · 자료 정리를 직원이 직접 해 보며 익힙니다.'],['④ 현장 정착','잘 쓰는 사례를 모아 사내에 퍼뜨리고 다음 업무로 넓힙니다.']];
-const av=document.querySelector('[data-viz="ai"]');
-function pickA(i){av.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x.dataset.s===i));say(av,`<b>${AS[i][0]}</b><br>${AS[i][1]}`)}
-av.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>pickA(n.dataset.s)));
-
-// esg
-const EG={E:['E · 환경','탄소중립, 자원순환, 수질 · 대기 관리. 환경설비를 34년 운영한 경험으로 현장의 언어로 풀어 냅니다.'],S:['S · 사회','안전, 사람 중심의 조직문화, 지역사회와 함께하는 활동을 다룹니다.'],G:['G · 지배구조','투명한 의사결정과 윤리경영, ESG 공시의 기본을 다룹니다.'],Q:['QSS 현장 혁신','포스코의 현장 혁신 방법. 낭비를 찾아 줄이고, 현장 사람이 스스로 개선하게 만듭니다.']};
-const gv=document.querySelector('[data-viz="esg"]');
-function pickG(e){gv.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x.dataset.e===e));say(gv,`<b>${EG[e][0]}</b><br>${EG[e][1]}`)}
-gv.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>pickG(c.dataset.e)));
-
-// auto tour: while a picture is on screen and untouched, step through its items so visitors see it is alive
-function tour(v,keys,pick){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  let i=0,timer=null,stopped=false;
-  const step=()=>{if(!v.closest('.panel').hidden)pick(keys[i++%keys.length])};
-  const stop=()=>{stopped=true;clearInterval(timer)};
-  v.addEventListener('pointerdown',stop,{once:true});v.addEventListener('keydown',stop,{once:true});
-  new IntersectionObserver(es=>{
-    if(es[0].isIntersecting&&!stopped&&!timer){step();timer=setInterval(step,2800)}
-    else if(!es[0].isIntersecting){clearInterval(timer);timer=null}
-  },{threshold:.5}).observe(v);
-}
-tour(ev,['1','2','3','4','5','6','7','8','9'],pickE);
-tour(sv,['tay','soy','tae','soe'],pickS);
-tour(av,['0','1','2','3'],pickA);
-tour(gv,['E','S','G','Q'],pickG);
-// svg groups are not focusable: make them keyboard-reachable
-document.querySelectorAll('.pt,.node,.c').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}})});
-
-// gallery: reveal on scroll, open large in a dialog
-const gal=document.querySelector('.gal'),lb=document.getElementById('lb'),gis=[...document.querySelectorAll('.gi')];let gi=0;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){gal.classList.add('in');o.disconnect()}},{threshold:.15}).observe(gal);
-function showG(i){gi=(i+gis.length)%gis.length;const im=gis[gi].querySelector('img');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('figcaption').textContent=im.alt}
-gis.forEach((b,i)=>b.addEventListener('click',()=>{showG(i);lb.showModal()}));
-lb.querySelector('.prev').addEventListener('click',()=>showG(gi-1));lb.querySelector('.next').addEventListener('click',()=>showG(gi+1));
-lb.querySelector('.lbx').addEventListener('click',()=>lb.close());
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showG(gi-1);if(e.key==='ArrowRight')showG(gi+1)});
-
-// process: play once when scrolled into view
-const steps=document.querySelector('.steps');
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){steps.classList.add('go');o.disconnect()}},{threshold:.35}).observe(steps);
-
-// contact: mail with the four items prefilled, copy address
-document.getElementById('mailto').href='mailto:nialjja@naver.com?subject='+encodeURIComponent('[강의 의뢰] ')+'&body='+encodeURIComponent('기관명 / 담당자 연락처:\n교육 대상과 인원:\n원하는 프로그램:\n희망 날짜와 시간:\n문의 내용:\n');
-const cp=document.getElementById('copy');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nialjja@naver.com');cp.textContent='복사했어요'}catch{cp.textContent='nialjja@naver.com'}setTimeout(()=>cp.textContent='메일 주소 복사',2000)});
-
-// mobile menu
-const mb=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
-mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');menu.classList.toggle('open',o)});
-menu.addEventListener('click',e=>{if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','메뉴 열기');menu.classList.remove('open')}});
-</script>
+<div class="mbar"><a class="btn kakao" href="tel:010-6304-4306">전화 문의</a><a class="btn" href="contact.html">강의 의뢰</a></div>
+<script src="app.js"></script>
 </body>
 </html>
