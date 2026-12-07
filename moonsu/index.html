@@ -117,16 +117,25 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:8px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
 
-/* sasang */
-.sasang .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stype{appearance:none;border:2px solid transparent;text-align:left;font:inherit;cursor:pointer;border-radius:8px;padding:16px;background:#fff;color:var(--ink)}
-.stype[aria-pressed="true"]{border-color:var(--sand-ink);box-shadow:0 4px 14px rgba(14,30,61,.1)}
-.stype b{font-size:18px;font-weight:900}
-.organs{margin-top:10px;display:grid;grid-template-columns:22px 1fr;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
-.organs .b{height:8px;border-radius:4px;background:#e6e1d6;overflow:hidden}
-.organs .b span{display:block;height:100%;width:0;border-radius:4px;transition:width .9s ease}
-.panel.show .organs .b span{width:var(--w)}
-
+/* sasang: one body, four organs that grow and shrink by type */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{appearance:none;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:16px;font-weight:900;padding:12px 0;border-radius:999px;cursor:pointer;min-height:46px}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
+.body svg{width:100%;max-width:240px;height:auto;margin:0 auto;display:block}
+.body .torso{fill:#fff;stroke:#d9d4c9;stroke-width:2}
+.org{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.org circle{transition:fill .4s}
+.olab{fill:#fff;font-size:15px;font-weight:900;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.org.big circle{fill:var(--sand-ink)}.org.mid circle{fill:var(--navy)}.org.small circle{fill:#8e9ab3}
+.org.big{transform:scale(1)}.org.mid{transform:scale(.68)}.org.small{transform:scale(.42)}
+.sasang .say{margin:0;min-height:0;padding:0;background:none}
+.sname{margin:0;font-size:34px;font-weight:900;color:var(--navy);line-height:1.2}
+.ssum{margin:6px 0 0;font-size:15px;color:var(--sand-ink);font-weight:700}
+.kw{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.kw span{display:inline-block;align-self:flex-start;background:#fff;border-radius:6px;padding:6px 12px;font-size:15px;font-weight:500;color:var(--ink)}
+.skey{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:13px;color:var(--mute)}
+.skey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 /* ai flow */
 .flow svg{width:100%;height:auto;display:block}
 .flow .node rect{fill:#fff;stroke:var(--navy);stroke-width:2;rx:10}
@@ -218,6 +227,12 @@ footer a{color:#fff;text-decoration:none}
   .hero .wrap{padding-top:96px;padding-bottom:110px}
   nav{gap:8px 16px;font-size:14px}
   .quote{font-size:23px}
+  .body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .body svg{max-width:210px}
+  .sasang .say{text-align:center}
+  .kw{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .kw span{align-self:auto}
+  .seg button{font-size:15px}
   .about .cols{margin-top:40px;gap:32px}
   .about .photo{flex:1 1 100%;max-width:none;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:center}
   .about .photo img{grid-row:1/3;border-radius:8px}
@@ -227,7 +242,6 @@ footer a{color:#fff;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .ennea .line{stroke-dashoffset:0}
-  .organs .b span{width:var(--w)}
   .step,.arr{opacity:1;transform:none}
 }
 </style>
@@ -355,17 +369,27 @@ footer a{color:#fff;text-decoration:none}
 </div>
 <div class="viz sasang" data-viz="sasang">
 <p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
-<div class="grid">
-<button class="stype" data-k="tay" aria-pressed="false"><b>태양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span></span></button>
-<button class="stype" data-k="soy" aria-pressed="false"><b>소양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span></span></button>
-<button class="stype" data-k="tae" aria-pressed="false"><b>태음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span></span></button>
-<button class="stype" data-k="soe" aria-pressed="false"><b>소음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span></span></button>
+<div class="seg" role="group" aria-label="체질 고르기">
+<button data-k="tay" aria-pressed="false">태양인</button><button data-k="soy" aria-pressed="false">소양인</button><button data-k="tae" aria-pressed="false">태음인</button><button data-k="soe" aria-pressed="false">소음인</button>
 </div>
-<p class="cap">막대 길이 = 이제마가 말한 네 장부(폐·비·간·신)의 크고 작음</p>
-<p class="say" aria-live="polite">이제마는 사람을 네 체질로 나눴습니다. 체질마다 맞는 음식과 생활이 다릅니다.</p>
+<div class="body">
+<svg viewBox="0 0 240 300" role="img" aria-label="몸 그림 위 폐·비·간·신 네 장부의 크기가 체질에 따라 바뀌는 그림">
+<circle class="torso" cx="120" cy="38" r="26"></circle>
+<path class="torso" d="M62 92 Q62 74 84 72 L156 72 Q178 74 178 92 L170 262 Q168 284 146 284 L94 284 Q72 284 70 262 Z"></path>
+<g class="org mid" data-o="폐"><circle cx="120" cy="118" r="32"></circle></g>
+<g class="org mid" data-o="간"><circle cx="88" cy="180" r="32"></circle></g>
+<g class="org mid" data-o="비"><circle cx="152" cy="180" r="32"></circle></g>
+<g class="org mid" data-o="신"><circle cx="120" cy="240" r="32"></circle></g>
+<text class="olab" x="120" y="118">폐</text>
+<text class="olab" x="88" y="180">간</text>
+<text class="olab" x="152" y="180">비</text>
+<text class="olab" x="120" y="240">신</text>
+</svg>
+<div class="say" aria-live="polite"></div>
+</div>
+<div class="skey"><span><i style="background:var(--sand-ink)"></i>큰 장부</span><span><i style="background:#8e9ab3"></i>작은 장부</span></div>
 </div>
 </div>
-
 <!-- 03 ai -->
 <div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
 <div class="ph"><h3>AI 활용 경영혁신</h3>
@@ -499,11 +523,18 @@ function pickE(t){
 }
 ev.querySelectorAll('.pt,.chip').forEach(el=>el.addEventListener('click',()=>pickE(el.dataset.t)));
 
-// sasang
-const ST={tay:['태양인','폐가 크고 간이 작은 체질. 앞으로 나아가는 힘이 강하고 사람들과 잘 어울립니다. 아주 드문 체질입니다.'],soy:['소양인','비위가 크고 신장이 작은 체질. 날쌔고 활동적이며 열이 많은 편입니다.'],tae:['태음인','간이 크고 폐가 작은 체질. 묵직하고 꾸준하며 잘 먹고 잘 견딥니다.'],soe:['소음인','신장이 크고 비위가 작은 체질. 꼼꼼하고 차분하며 몸이 찬 편이라 소화를 잘 살펴야 합니다.']};
+// sasang: Lee Je-ma's big/small organ pairs
+const ST={tay:['태양인','폐가 크고 간이 작다','폐','간',['앞으로 나아가는 힘','사람을 모음','아주 드문 체질']],
+  soy:['소양인','비위가 크고 신장이 작다','비','신',['날쌔고 활동적','열이 많은 편','일을 빨리 벌임']],
+  tae:['태음인','간이 크고 폐가 작다','간','폐',['묵직하고 꾸준함','잘 먹고 잘 견딤','체격이 큰 편']],
+  soe:['소음인','신장이 크고 비위가 작다','신','비',['꼼꼼하고 차분함','몸이 찬 편','소화를 살펴야 함']]};
 const sv=document.querySelector('[data-viz="sasang"]');
-function pickS(k){sv.querySelectorAll('.stype').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));say(sv,`<b>${ST[k][0]}</b><br>${ST[k][1]}`)}
-sv.querySelectorAll('.stype').forEach(b=>b.addEventListener('click',()=>pickS(b.dataset.k)));
+function pickS(k){const [n,sum,big,small,kw]=ST[k];
+  sv.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
+  sv.querySelectorAll('.org').forEach(g=>{g.classList.remove('big','mid','small');g.classList.add(g.dataset.o===big?'big':g.dataset.o===small?'small':'mid')});
+  say(sv,`<p class="sname">${n}</p><p class="ssum">${sum}</p><div class="kw">${kw.map(w=>`<span>${w}</span>`).join('')}</div>`)}
+sv.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pickS(b.dataset.k)));
+pickS('tay');
 
 // ai flow
 const AS=[['① 업무 진단','부서별로 반복되는 일과 시간이 새는 곳을 찾습니다.'],['② 도입 설계','기관 규모와 보안 기준에 맞는 AI 도구와 쓰는 방법을 고릅니다.'],['③ 실습 교육','문서 · 보고서 · 자료 정리를 직원이 직접 해 보며 익힙니다.'],['④ 현장 정착','잘 쓰는 사례를 모아 사내에 퍼뜨리고 다음 업무로 넓힙니다.']];
