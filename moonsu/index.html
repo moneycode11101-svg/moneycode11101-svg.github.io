@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이문수 | 현장 혁신 · 교육 컨설턴트</title>
 <meta name="description" content="포스코 34년 현장 혁신과 교육. 한국형 에니어그램, 사상체질과 건강, AI 활용 경영혁신, ESG 강의와 컨설팅.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--navy:#0e1e3d;--navy2:#23345a;--sand:#c3b196;--sand-ink:#8a7a5f;--paper:#f9f9f9;--line:#d9d4c9;--ink:#1a1a1a;--sub:#3d3c38;--mute:#5b5a55;
   --gut:#9a7b4f;--heart:#0e1e3d;--head:#5d7397}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6}
 a{color:var(--navy)}
 img{max-width:100%;display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
@@ -103,16 +102,17 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 /* enneagram */
 .ennea svg{width:100%;height:auto;max-width:420px;margin:0 auto;display:block}
-.ennea .ring{fill:none;stroke:#cfc8bb;stroke-width:2}
+.ennea .disc{fill:#fff}
+.ennea .ring{fill:none;stroke:#d9d4c9;stroke-width:2}
 .ennea .line{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1}
 .panel.show .ennea .line{animation:draw 1.6s ease forwards}
 .panel.show .ennea .line.hex{animation-delay:.5s}
 @keyframes draw{to{stroke-dashoffset:0}}
-.ennea .pt circle{stroke:#fff;stroke-width:3;transition:r .2s}
+.ennea .pt circle{stroke:#fff;stroke-width:4;transition:r .25s;filter:drop-shadow(0 2px 3px rgba(14,30,61,.25))}
 .ennea .pt text{font-size:18px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
 .ennea .pt.gut circle{fill:var(--gut)}.ennea .pt.heart circle{fill:var(--heart)}.ennea .pt.head circle{fill:var(--head)}
 .ennea .pt{cursor:pointer}
-.ennea .pt.on circle{r:15}
+.ennea .pt.on circle{r:16;stroke:#f4ead8;stroke-width:6}
 .ennea .pt.dim{opacity:.3}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:8px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
@@ -123,12 +123,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
 .body svg{width:100%;max-width:240px;height:auto;margin:0 auto;display:block}
-.body .torso{fill:#fff;stroke:#d9d4c9;stroke-width:2}
+.body .torso{fill:#fff;stroke:#d9d4c9;stroke-width:2;filter:drop-shadow(0 6px 10px rgba(14,30,61,.08))}
 .org{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.org circle{transition:fill .4s}
-.olab{fill:#fff;font-size:15px;font-weight:900;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.org.big circle{fill:var(--sand-ink)}.org.mid circle{fill:var(--navy)}.org.small circle{fill:#8e9ab3}
-.org.big{transform:scale(1)}.org.mid{transform:scale(.68)}.org.small{transform:scale(.42)}
+.org path{transition:fill .4s}
+.body .airway{fill:none;stroke:#cfc8bb;stroke-width:4;stroke-linecap:round}
+.olab{fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:4px;font-size:14px;font-weight:900;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.org.big path{fill:var(--sand-ink)}.org.mid path{fill:var(--navy)}.org.small path{fill:#aab4c8}
+.org.big{transform:scale(1.18)}.org.mid{transform:scale(.88)}.org.small{transform:scale(.6)}
 .sasang .say{margin:0;min-height:0;padding:0;background:none}
 .sname{margin:0;font-size:34px;font-weight:900;color:var(--navy);line-height:1.2}
 .ssum{margin:6px 0 0;font-size:15px;color:var(--sand-ink);font-weight:700}
@@ -157,7 +158,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .process .bar{background:var(--sand)}
 .steps{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(9,auto);align-items:start;justify-content:space-between}
 .step{width:170px;text-align:center;opacity:.35;transform:translateY(10px);transition:opacity .5s,transform .5s}
-.step .num{width:64px;height:64px;margin:0 auto;border-radius:50%;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--sand);transition:background .5s,color .5s}
+.step .num{position:relative;width:72px;height:72px;margin:0 auto;border-radius:50%;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--sand);transition:background .5s,color .5s}
 .step h3{margin:16px 0 0;font-size:18px;font-weight:700}
 .step p{margin:8px 0 0;font-size:14px;line-height:1.65;color:#c9cfdc}
 .arr{align-self:start;margin-top:18px;opacity:.2;transition:opacity .5s}
@@ -165,6 +166,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .arr path{fill:none;stroke:var(--sand);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .steps.go .step,.steps.go .arr{opacity:1;transform:none}
 .steps.go .step .num{background:var(--sand);color:var(--navy)}
+.step .num svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step .num .no{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .steps.go>:nth-child(1){transition-delay:0s}.steps.go>:nth-child(1) .num{transition-delay:0s}
 .steps.go>:nth-child(2){transition-delay:.35s}
 .steps.go>:nth-child(3){transition-delay:.6s}.steps.go>:nth-child(3) .num{transition-delay:.6s}
@@ -337,7 +340,7 @@ footer a{color:#fff;text-decoration:none}
 <div class="viz ennea" data-viz="ennea">
 <p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
 <svg viewBox="-24 -24 408 408" role="img" aria-label="에니어그램 도형: 원 위의 아홉 유형과 연결선">
-<circle class="ring" cx="180" cy="180" r="140"></circle>
+<circle class="disc" cx="180" cy="180" r="140"></circle><circle class="ring" cx="180" cy="180" r="140"></circle>
 <path class="line" pathLength="1" d="M180 40 L301.2 250 L58.8 250 Z"></path>
 <path class="line hex" pathLength="1" d="M270 72.8 L227.9 311.6 L317.9 155.7 L90 72.8 L132.1 311.6 L42.1 155.7 Z"></path>
 <g class="pt gut" data-t="9"><circle cx="180" cy="40" r="12"></circle><text x="180" y="6">9</text></g>
@@ -374,20 +377,21 @@ footer a{color:#fff;text-decoration:none}
 </div>
 <div class="body">
 <svg viewBox="0 0 240 300" role="img" aria-label="몸 그림 위 폐·비·간·신 네 장부의 크기가 체질에 따라 바뀌는 그림">
-<circle class="torso" cx="120" cy="38" r="26"></circle>
-<path class="torso" d="M62 92 Q62 74 84 72 L156 72 Q178 74 178 92 L170 262 Q168 284 146 284 L94 284 Q72 284 70 262 Z"></path>
-<g class="org mid" data-o="폐"><circle cx="120" cy="118" r="32"></circle></g>
-<g class="org mid" data-o="간"><circle cx="88" cy="180" r="32"></circle></g>
-<g class="org mid" data-o="비"><circle cx="152" cy="180" r="32"></circle></g>
-<g class="org mid" data-o="신"><circle cx="120" cy="240" r="32"></circle></g>
-<text class="olab" x="120" y="118">폐</text>
-<text class="olab" x="88" y="180">간</text>
-<text class="olab" x="152" y="180">비</text>
-<text class="olab" x="120" y="240">신</text>
+<circle class="torso" cx="120" cy="40" r="24"></circle>
+<path class="torso" d="M106 62 L134 62 L136 76 Q174 80 186 102 L196 168 Q198 182 188 186 L182 186 L177 152 L174 286 L66 286 L63 152 L58 186 L52 186 Q42 182 44 168 L54 102 Q66 80 104 76 Z"></path>
+<path class="airway" d="M120 84 L120 104 M120 104 L110 112 M120 104 L130 112"></path>
+<g class="org mid" data-o="폐"><path d="M116 100 C100 96 88 112 86 132 C84 148 92 156 106 154 C114 153 117 146 117 134 Z"></path><path d="M124 100 C140 96 152 112 154 132 C156 148 148 156 134 154 C126 153 123 146 123 134 Z"></path></g>
+<g class="org mid" data-o="간"><path d="M70 172 C72 160 94 158 120 164 C124 167 121 175 112 181 C99 191 82 195 74 189 C67 185 67 178 70 172 Z"></path></g>
+<g class="org mid" data-o="비"><path d="M136 168 C140 160 158 158 166 168 C174 178 170 196 156 200 C146 203 138 198 138 190 C138 184 144 182 148 184 C152 186 156 184 156 179 C156 172 146 170 140 174 C137 176 135 172 136 168 Z"></path></g>
+<g class="org mid" data-o="신"><path d="M100 220 C88 220 85 242 93 251 C99 257 108 253 108 245 C106 240 103 237 105 231 C107 225 105 220 100 220 Z"></path><path d="M140 220 C152 220 155 242 147 251 C141 257 132 253 132 245 C134 240 137 237 135 231 C133 225 135 220 140 220 Z"></path></g>
+<text class="olab" x="102" y="130">폐</text>
+<text class="olab" x="94" y="176">간</text>
+<text class="olab" x="156" y="186">비</text>
+<text class="olab" x="120" y="270">신</text>
 </svg>
 <div class="say" aria-live="polite"></div>
 </div>
-<div class="skey"><span><i style="background:var(--sand-ink)"></i>큰 장부</span><span><i style="background:#8e9ab3"></i>작은 장부</span></div>
+<div class="skey"><span><i style="background:var(--sand-ink)"></i>큰 장부</span><span><i style="background:#aab4c8"></i>작은 장부</span></div>
 </div>
 </div>
 <!-- 03 ai -->
@@ -447,15 +451,15 @@ footer a{color:#fff;text-decoration:none}
 <div class="wrap">
 <h2 class="sec">진행 순서</h2><div class="bar"></div>
 <ol class="steps">
-<li class="step"><div class="num">1</div><h3>문의</h3><p>전화 · 아래 양식으로<br>연락 주세요</p></li>
+<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 4h4l2 5-3 2a12 12 0 0 0 4 4l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2"/></svg><span class="no">1</span></div><h3>문의</h3><p>전화나 메일로<br>편하게 연락 주세요</p></li>
 <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num">2</div><h3>협의</h3><p>대상 · 인원 · 일정과<br>기관의 고민을 듣습니다</p></li>
+<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 6h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-3-3h-4v-3"/></svg><span class="no">2</span></div><h3>협의</h3><p>대상 · 인원 · 일정과<br>기관의 고민을 듣습니다</p></li>
 <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num">3</div><h3>맞춤 설계</h3><p>기관에 맞춘 강의안과<br>교육 계획을 드립니다</p></li>
+<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span class="no">3</span></div><h3>맞춤 설계</h3><p>기관에 맞춘 강의안과<br>교육 계획을 드립니다</p></li>
 <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num">4</div><h3>강의 · 컨설팅</h3><p>현장 사례 중심으로<br>진행합니다</p></li>
+<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 4h18v11H3zM12 15v4M8 21h8"/><path d="M7 11l3-3 2 2 4-4"/></svg><span class="no">4</span></div><h3>강의 · 컨설팅</h3><p>현장 사례 중심으로<br>진행합니다</p></li>
 <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" width="40" height="20"><path d="M2 10 H34 M27 3 L35 10 L27 17"></path></svg></li>
-<li class="step"><div class="num">5</div><h3>결과 정리</h3><p>교육 결과와 후속 제안을<br>정리해 드립니다</p></li>
+<li class="step"><div class="num"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span class="no">5</span></div><h3>결과 정리</h3><p>교육 결과와 후속 제안을<br>정리해 드립니다</p></li>
 </ol>
 </div>
 </section>
