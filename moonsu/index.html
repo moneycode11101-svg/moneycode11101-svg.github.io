@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0e1e3d;--navy2:#23345a;--sand:#c3b196;--sand-ink:#8a7a5f;--paper:#f9f9f9;--line:#d9d4c9;--ink:#1a1a1a;--sub:#3d3c38;--mute:#5b5a55;
-  --gut:#b5582f;--heart:#2f6f8f;--head:#6b5aa6}
+  --gut:#9a7b4f;--heart:#0e1e3d;--head:#5d7397}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6}
@@ -52,8 +52,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* about */
 .about{padding:100px 0}
 .about .cols{margin-top:60px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
-.about .photo{flex:1 1 300px;max-width:440px}
-.about .photo img{width:100%;aspect-ratio:705/860;object-fit:cover;background:#e6e3dc}
+.about .photo{flex:1 1 300px;max-width:380px}
+.about .photo img{width:100%;height:auto;aspect-ratio:705/860;object-fit:cover;background:#e6e3dc}
 .about .photo .nm{margin:20px 0 0;font-size:26px;font-weight:900;color:var(--navy)}
 .about .photo .rl{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .about .text{flex:1 1 480px;min-width:0}
@@ -80,16 +80,21 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .tab[aria-selected="true"]{background:#fff}
 .panel{background:#fff;padding:44px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
 .panel[hidden]{display:none}
+.panel{row-gap:28px}
+.ph{grid-column:1/-1;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .panel h3{margin:0;font-size:28px;font-weight:900;color:var(--navy)}
 .panel .sub{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.qs{margin:24px 0 0;font-size:18px;font-weight:700;line-height:1.75}
+.qs{margin:0;font-size:18px;font-weight:700;line-height:1.75}
 .qs p{margin:0}
 .topic{margin-top:24px;border:1px solid var(--line)}
 .topic h4{margin:0;padding:10px 16px;background:#f4f1ea;font-size:14px;font-weight:700;color:var(--navy)}
 .topic ul{margin:0;padding:14px 16px 14px 34px;font-size:15px;line-height:1.8;color:var(--sub)}
 .how{margin:18px 0 0;font-size:15px;color:var(--sub)}.how b{color:var(--navy)}
 .viz{background:#f7f5f0;border-radius:8px;padding:24px}
-.viz .hint{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.viz .hint{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.viz .cap{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.say.flash{animation:flash .45s ease}
+@keyframes flash{from{opacity:.35}to{opacity:1}}
 .viz .say{margin:16px 0 0;min-height:78px;padding:14px 16px;background:#fff;border-left:0;border-radius:6px;font-size:15px;line-height:1.7;color:var(--sub)}
 .viz .say b{color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -115,9 +120,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* sasang */
 .sasang .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stype{appearance:none;border:2px solid transparent;text-align:left;font:inherit;cursor:pointer;border-radius:8px;padding:16px;background:#fff;color:var(--ink)}
-.stype[aria-pressed="true"]{border-color:var(--navy)}
+.stype[aria-pressed="true"]{border-color:var(--sand-ink);box-shadow:0 4px 14px rgba(14,30,61,.1)}
 .stype b{font-size:18px;font-weight:900}
-.organs{margin-top:10px;display:grid;grid-template-columns:22px 1fr;gap:5px 8px;align-items:center;font-size:12px;color:var(--mute)}
+.organs{margin-top:10px;display:grid;grid-template-columns:22px 1fr;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
 .organs .b{height:8px;border-radius:4px;background:#e6e1d6;overflow:hidden}
 .organs .b span{display:block;height:100%;width:0;border-radius:4px;transition:width .9s ease}
 .panel.show .organs .b span{width:var(--w)}
@@ -193,8 +198,13 @@ footer a{color:#fff;text-decoration:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
   .mbar .btn{text-align:center;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
   body{padding-bottom:76px}
-  .panel{grid-template-columns:1fr;padding:32px 22px}
+  .panel{grid-template-columns:minmax(0,1fr);padding:32px 22px}
+  .ph{order:-2}
   .panel>.viz{order:-1}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:0 24px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .viz{margin:0 -6px;padding:20px 18px}
   .tabs{grid-template-columns:1fr 1fr}
   .tab{border-radius:6px}
   .steps{grid-template-columns:1fr;justify-items:center;gap:6px}
@@ -207,6 +217,11 @@ footer a{color:#fff;text-decoration:none}
   .hero .wrap{padding-top:96px;padding-bottom:110px}
   nav{gap:8px 16px;font-size:14px}
   .quote{font-size:23px}
+  .about .cols{margin-top:40px;gap:32px}
+  .about .photo{flex:1 1 100%;max-width:none;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:center}
+  .about .photo img{grid-row:1/3;border-radius:8px}
+  .about .photo .nm{margin:0;align-self:end}
+  .about .photo .rl{margin:4px 0 0;align-self:start}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -297,15 +312,15 @@ footer a{color:#fff;text-decoration:none}
 
 <!-- 01 enneagram -->
 <div class="panel show" role="tabpanel" id="p-ennea" aria-labelledby="t-ennea">
-<div>
-<h3>한국형 에니어그램</h3>
-<p class="sub">성격유형 검사 · 상담 · 코칭 · 특강</p>
+<div class="ph"><h3>한국형 에니어그램</h3>
+<p class="sub">성격유형 검사 · 상담 · 코칭 · 특강</p></div>
+<div class="ptext">
 <div class="qs"><p>왜 우리 팀은 같은 일로 자꾸 부딪힐까요?</p><p>부서원 한 사람 한 사람을 어떻게 이끌어야 할까요?</p></div>
 <div class="topic"><h4>강의 주제</h4><ul><li>9가지 성격유형 검사와 해석</li><li>유형으로 보는 소통과 갈등 관리</li><li>관리자를 위한 유형별 리더십</li><li>1:1 상담 · 코칭</li></ul></div>
 <p class="how"><b>운영 방식</b> · 특강 · 팀 워크숍 · 개인 상담</p>
 </div>
 <div class="viz ennea" data-viz="ennea">
-<p class="hint">번호를 누르면 그 유형이 보입니다.</p>
+<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
 <svg viewBox="-24 -24 408 408" role="img" aria-label="에니어그램 도형: 원 위의 아홉 유형과 연결선">
 <circle class="ring" cx="180" cy="180" r="140"></circle>
 <path class="line" d="M180 40 L301.2 250 L58.8 250 Z"></path>
@@ -330,36 +345,37 @@ footer a{color:#fff;text-decoration:none}
 
 <!-- 02 sasang -->
 <div class="panel" role="tabpanel" id="p-sasang" aria-labelledby="t-sasang" hidden>
-<div>
-<h3>사상체질과 건강</h3>
-<p class="sub">건강 특강</p>
+<div class="ph"><h3>사상체질과 건강</h3>
+<p class="sub">건강 특강</p></div>
+<div class="ptext">
 <div class="qs"><p>같은 음식을 먹어도 왜 몸은 다르게 반응할까요?</p><p>내 체질에 맞는 생활 습관은 무엇일까요?</p></div>
 <div class="topic"><h4>강의 주제</h4><ul><li>태양인 · 소양인 · 태음인 · 소음인 이해</li><li>체질별 음식과 생활 관리</li><li>성격유형과 함께 보는 마음과 몸</li></ul></div>
 <p class="how"><b>운영 방식</b> · 직원 건강 교육 · 평생교육 · 퇴직 준비 과정</p>
 </div>
 <div class="viz sasang" data-viz="sasang">
-<p class="hint">체질을 누르면 특징이 보입니다. 막대는 이제마가 말한 네 장부(폐·비·간·신)의 크고 작음입니다.</p>
+<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
 <div class="grid">
-<button class="stype" data-k="tay" aria-pressed="false"><b>태양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:100%;background:#c9772e"></span></span><span>비</span><span class="b"><span style="--w:55%;background:#c9772e"></span></span><span>간</span><span class="b"><span style="--w:20%;background:#c9772e"></span></span><span>신</span><span class="b"><span style="--w:55%;background:#c9772e"></span></span></span></button>
-<button class="stype" data-k="soy" aria-pressed="false"><b>소양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:#c4513a"></span></span><span>비</span><span class="b"><span style="--w:100%;background:#c4513a"></span></span><span>간</span><span class="b"><span style="--w:55%;background:#c4513a"></span></span><span>신</span><span class="b"><span style="--w:20%;background:#c4513a"></span></span></span></button>
-<button class="stype" data-k="tae" aria-pressed="false"><b>태음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:20%;background:#3f7a55"></span></span><span>비</span><span class="b"><span style="--w:55%;background:#3f7a55"></span></span><span>간</span><span class="b"><span style="--w:100%;background:#3f7a55"></span></span><span>신</span><span class="b"><span style="--w:55%;background:#3f7a55"></span></span></span></button>
-<button class="stype" data-k="soe" aria-pressed="false"><b>소음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:#3b5b99"></span></span><span>비</span><span class="b"><span style="--w:20%;background:#3b5b99"></span></span><span>간</span><span class="b"><span style="--w:55%;background:#3b5b99"></span></span><span>신</span><span class="b"><span style="--w:100%;background:#3b5b99"></span></span></span></button>
+<button class="stype" data-k="tay" aria-pressed="false"><b>태양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span></span></button>
+<button class="stype" data-k="soy" aria-pressed="false"><b>소양인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span></span></button>
+<button class="stype" data-k="tae" aria-pressed="false"><b>태음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span></span></button>
+<button class="stype" data-k="soe" aria-pressed="false"><b>소음인</b><span class="organs"><span>폐</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>비</span><span class="b"><span style="--w:20%;background:var(--navy)"></span></span><span>간</span><span class="b"><span style="--w:55%;background:var(--navy)"></span></span><span>신</span><span class="b"><span style="--w:100%;background:var(--navy)"></span></span></span></button>
 </div>
+<p class="cap">막대 길이 = 이제마가 말한 네 장부(폐·비·간·신)의 크고 작음</p>
 <p class="say" aria-live="polite">이제마는 사람을 네 체질로 나눴습니다. 체질마다 맞는 음식과 생활이 다릅니다.</p>
 </div>
 </div>
 
 <!-- 03 ai -->
 <div class="panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
-<div>
-<h3>AI 활용 경영혁신</h3>
-<p class="sub">컨설팅 · 실습 교육 · AI POT 2급</p>
+<div class="ph"><h3>AI 활용 경영혁신</h3>
+<p class="sub">컨설팅 · 실습 교육 · AI POT 2급</p></div>
+<div class="ptext">
 <div class="qs"><p>AI, 우리 기관 업무에는 어디부터 쓸 수 있을까요?</p><p>보고서와 문서 작업 시간을 줄일 수 있을까요?</p></div>
 <div class="topic"><h4>강의 주제</h4><ul><li>업무 진단과 AI 도입 설계</li><li>문서 · 보고서 작성 AI 실습</li><li>관리자를 위한 AI 활용 리더십</li></ul></div>
 <p class="how"><b>운영 방식</b> · 실습형 교육 · 기관 맞춤 컨설팅</p>
 </div>
 <div class="viz flow" data-viz="ai">
-<p class="hint">단계를 누르면 무엇을 하는지 보입니다.</p>
+<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
 <svg viewBox="0 0 420 300" role="img" aria-label="AI 도입 네 단계가 원을 그리며 이어지는 그림">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
 <path id="loop" class="track" d="M210 46 C330 46 370 100 370 150 C370 200 330 254 210 254 C90 254 50 200 50 150 C50 100 90 46 210 46 Z"></path>
@@ -381,20 +397,20 @@ footer a{color:#fff;text-decoration:none}
 
 <!-- 04 esg -->
 <div class="panel" role="tabpanel" id="p-esg" aria-labelledby="t-esg" hidden>
-<div>
-<h3>ESG · 현장 혁신</h3>
-<p class="sub">ESG경영 · 환경 교육 · QSS 혁신</p>
+<div class="ph"><h3>ESG · 현장 혁신</h3>
+<p class="sub">ESG경영 · 환경 교육 · QSS 혁신</p></div>
+<div class="ptext">
 <div class="qs"><p>ESG, 우리 조직은 무엇부터 해야 할까요?</p><p>현장의 낭비를 어떻게 찾아 줄일까요?</p></div>
 <div class="topic"><h4>강의 주제</h4><ul><li>ESG경영의 이해와 실천</li><li>환경설비 현장 경험으로 보는 환경 관리</li><li>포스코식 QSS 현장 혁신</li></ul></div>
 <p class="how"><b>운영 방식</b> · 특강 · 현장 진단 · 사내 강사 양성</p>
 </div>
 <div class="viz esg" data-viz="esg">
-<p class="hint">원을 누르면 그 분야에서 다루는 것이 보입니다.</p>
+<p class="hint">하나씩 짚어 드립니다 · 직접 눌러 보셔도 됩니다</p>
 <svg viewBox="0 0 400 360" role="img" aria-label="환경·사회·지배구조 세 원이 겹치고 가운데에 현장 혁신이 있는 그림">
-<g class="c" data-e="E"><circle cx="200" cy="120" r="100" fill="#4f8a5b" fill-opacity=".75"></circle><text x="200" y="88" fill="#fff" style="font-size:34px">E</text><text x="200" y="118" fill="#fff" style="font-size:15px">환경</text></g>
-<g class="c" data-e="S"><circle cx="135" cy="230" r="100" fill="#2f6f8f" fill-opacity=".75"></circle><text x="100" y="250" fill="#fff" style="font-size:34px">S</text><text x="100" y="280" fill="#fff" style="font-size:15px">사회</text></g>
-<g class="c" data-e="G"><circle cx="265" cy="230" r="100" fill="#6b5aa6" fill-opacity=".75"></circle><text x="300" y="250" fill="#fff" style="font-size:34px">G</text><text x="300" y="280" fill="#fff" style="font-size:15px">지배구조</text></g>
-<g class="c" data-e="Q"><circle cx="200" cy="196" r="40" fill="#0e1e3d"></circle><text x="200" y="190" fill="#fff" style="font-size:13px">QSS</text><text x="200" y="207" fill="#fff" style="font-size:12px">현장 혁신</text></g>
+<g class="c" data-e="E"><circle cx="200" cy="120" r="100" fill="#9a7b4f" fill-opacity=".88"></circle><text x="200" y="88" fill="#fff" style="font-size:34px">E</text><text x="200" y="118" fill="#fff" style="font-size:15px">환경</text></g>
+<g class="c" data-e="S"><circle cx="135" cy="230" r="100" fill="#5d7397" fill-opacity=".88"></circle><text x="100" y="250" fill="#fff" style="font-size:34px">S</text><text x="100" y="280" fill="#fff" style="font-size:15px">사회</text></g>
+<g class="c" data-e="G"><circle cx="265" cy="230" r="100" fill="#0e1e3d" fill-opacity=".88"></circle><text x="300" y="250" fill="#fff" style="font-size:34px">G</text><text x="300" y="280" fill="#fff" style="font-size:15px">지배구조</text></g>
+<g class="c" data-e="Q"><circle cx="200" cy="196" r="42" fill="#c3b196" stroke="#fff" stroke-width="3"></circle><text x="200" y="189" fill="#0e1e3d" style="font-size:14px">QSS</text><text x="200" y="207" fill="#0e1e3d" style="font-size:12px">현장 혁신</text></g>
 </svg>
 <p class="say" aria-live="polite">ESG는 보고서가 아니라 현장에서 시작됩니다. 34년 환경설비 현장 경험으로 풀어 드립니다.</p>
 </div>
@@ -467,37 +483,55 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>openTab(t));
   t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
     const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();openTab(n)})});
 
+// caption under each picture, with a short fade so a change is noticed
+function say(v,html){const el=v.querySelector('.say');el.innerHTML=html;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+
 // enneagram
 const ET={1:['개혁자','옳고 바르게 하려는 힘이 큽니다. 원칙과 책임을 중시합니다.'],2:['조력자','남을 돕고 관계를 돌보는 데서 힘을 얻습니다.'],3:['성취자','목표를 세우고 성과로 인정받고자 합니다.'],4:['예술가','자기다움과 깊은 감정을 소중히 여깁니다.'],5:['사색가','먼저 관찰하고 이해한 뒤에 움직입니다.'],6:['충성가','안전과 신뢰, 함께하는 소속을 중시합니다.'],7:['낙천가','새로운 경험과 즐거움을 찾아 나섭니다.'],8:['지도자','힘 있게 이끌고 약한 사람을 지킵니다.'],9:['중재자','평화와 조화를 지키려 합니다.']};
 const EC={1:'장(본능)',8:'장(본능)',9:'장(본능)',2:'가슴(감정)',3:'가슴(감정)',4:'가슴(감정)',5:'머리(사고)',6:'머리(사고)',7:'머리(사고)'};
 const ev=document.querySelector('[data-viz="ennea"]');
 function pickE(t){
   ev.querySelectorAll('.pt').forEach(g=>{g.classList.toggle('on',g.dataset.t===t);g.classList.toggle('dim',g.dataset.t!==t)});
-  ev.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===t));
-  ev.querySelector('.say').innerHTML=`<b>${t}유형 ${ET[t][0]}</b> · ${EC[t]} 중심<br>${ET[t][1]}`;
+  ev.querySelectorAll('.chip').forEach(c=>{const on=c.dataset.t===t;c.setAttribute('aria-pressed',on);
+    if(on){const r=c.parentNode;r.scrollTo({left:c.offsetLeft-r.clientWidth/2+c.offsetWidth/2,behavior:'smooth'})}});
+  say(ev,`<b>${t}유형 ${ET[t][0]}</b> · ${EC[t]} 중심<br>${ET[t][1]}`);
 }
 ev.querySelectorAll('.pt,.chip').forEach(el=>el.addEventListener('click',()=>pickE(el.dataset.t)));
 
 // sasang
 const ST={tay:['태양인','폐가 크고 간이 작은 체질. 앞으로 나아가는 힘이 강하고 사람들과 잘 어울립니다. 아주 드문 체질입니다.'],soy:['소양인','비위가 크고 신장이 작은 체질. 날쌔고 활동적이며 열이 많은 편입니다.'],tae:['태음인','간이 크고 폐가 작은 체질. 묵직하고 꾸준하며 잘 먹고 잘 견딥니다.'],soe:['소음인','신장이 크고 비위가 작은 체질. 꼼꼼하고 차분하며 몸이 찬 편이라 소화를 잘 살펴야 합니다.']};
 const sv=document.querySelector('[data-viz="sasang"]');
-sv.querySelectorAll('.stype').forEach(b=>b.addEventListener('click',()=>{
-  sv.querySelectorAll('.stype').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  sv.querySelector('.say').innerHTML=`<b>${ST[b.dataset.k][0]}</b><br>${ST[b.dataset.k][1]}`}));
+function pickS(k){sv.querySelectorAll('.stype').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));say(sv,`<b>${ST[k][0]}</b><br>${ST[k][1]}`)}
+sv.querySelectorAll('.stype').forEach(b=>b.addEventListener('click',()=>pickS(b.dataset.k)));
 
 // ai flow
 const AS=[['① 업무 진단','부서별로 반복되는 일과 시간이 새는 곳을 찾습니다.'],['② 도입 설계','기관 규모와 보안 기준에 맞는 AI 도구와 쓰는 방법을 고릅니다.'],['③ 실습 교육','문서 · 보고서 · 자료 정리를 직원이 직접 해 보며 익힙니다.'],['④ 현장 정착','잘 쓰는 사례를 모아 사내에 퍼뜨리고 다음 업무로 넓힙니다.']];
 const av=document.querySelector('[data-viz="ai"]');
-av.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{
-  av.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x===n));
-  const s=AS[n.dataset.s];av.querySelector('.say').innerHTML=`<b>${s[0]}</b><br>${s[1]}`}));
+function pickA(i){av.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x.dataset.s===i));say(av,`<b>${AS[i][0]}</b><br>${AS[i][1]}`)}
+av.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>pickA(n.dataset.s)));
 
 // esg
 const EG={E:['E · 환경','탄소중립, 자원순환, 수질 · 대기 관리. 환경설비를 34년 운영한 경험으로 현장의 언어로 풀어 냅니다.'],S:['S · 사회','안전, 사람 중심의 조직문화, 지역사회와 함께하는 활동을 다룹니다.'],G:['G · 지배구조','투명한 의사결정과 윤리경영, ESG 공시의 기본을 다룹니다.'],Q:['QSS 현장 혁신','포스코의 현장 혁신 방법. 낭비를 찾아 줄이고, 현장 사람이 스스로 개선하게 만듭니다.']};
 const gv=document.querySelector('[data-viz="esg"]');
-gv.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>{
-  gv.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x===c));
-  const e=EG[c.dataset.e];gv.querySelector('.say').innerHTML=`<b>${e[0]}</b><br>${e[1]}`}));
+function pickG(e){gv.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x.dataset.e===e));say(gv,`<b>${EG[e][0]}</b><br>${EG[e][1]}`)}
+gv.querySelectorAll('.c').forEach(c=>c.addEventListener('click',()=>pickG(c.dataset.e)));
+
+// auto tour: while a picture is on screen and untouched, step through its items so visitors see it is alive
+function tour(v,keys,pick){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0,timer=null,stopped=false;
+  const step=()=>{if(!v.closest('.panel').hidden)pick(keys[i++%keys.length])};
+  const stop=()=>{stopped=true;clearInterval(timer)};
+  v.addEventListener('pointerdown',stop,{once:true});v.addEventListener('keydown',stop,{once:true});
+  new IntersectionObserver(es=>{
+    if(es[0].isIntersecting&&!stopped&&!timer){step();timer=setInterval(step,2800)}
+    else if(!es[0].isIntersecting){clearInterval(timer);timer=null}
+  },{threshold:.5}).observe(v);
+}
+tour(ev,['1','2','3','4','5','6','7','8','9'],pickE);
+tour(sv,['tay','soy','tae','soe'],pickS);
+tour(av,['0','1','2','3'],pickA);
+tour(gv,['E','S','G','Q'],pickG);
 // svg groups are not focusable: make them keyboard-reachable
 document.querySelectorAll('.pt,.node,.c').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}})});
