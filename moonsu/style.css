@@ -416,3 +416,13 @@ footer a{color:#fff;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   .hero .slides img{transition:none}.hero .slides img.on{animation:none}
 }
+
+/* home: hero buttons line up on phones */
+@media (max-width:600px){
+  .hero .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:32px}
+  .hero .actions .btn{padding:14px 4px;font-size:15px;text-align:center;white-space:nowrap}
+}
+@media (max-width:349px){
+  .hero .actions{grid-template-columns:1fr 1fr}
+  .hero .actions .btn.light{grid-column:1/-1}
+}
