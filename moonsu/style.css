@@ -16,7 +16,7 @@ h2.sec{margin:0;font-size:30px;font-weight:700;text-align:center}
 header{border-bottom:1px solid #e6e3dc;background:#fff;position:sticky;top:0;z-index:10}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.brand b{font-size:22px;font-weight:900}.brand span{font-size:14px;color:var(--mute);font-weight:500}
+.brand .org{font-style:normal;font-size:16px;font-weight:700;color:var(--navy);margin-right:-4px}.brand b{font-size:22px;font-weight:900}.brand span{font-size:14px;color:var(--mute);font-weight:500}
 #menu{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
 #menu a{text-decoration:none}
 #menu .btn{padding:10px 20px;font-size:15px;border-radius:999px;color:#fff}
