@@ -114,3 +114,19 @@ const mt=document.getElementById('mailto');
 if(mt)mt.href='mailto:nialjja@naver.com?subject='+encodeURIComponent('[강의 의뢰] ')+'&body='+encodeURIComponent('기관명 / 담당자 연락처:\n교육 대상과 인원:\n원하는 프로그램:\n희망 날짜와 시간:\n문의 내용:\n');
 const cp=document.getElementById('copy');
 if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nialjja@naver.com');cp.textContent='복사했어요'}catch{cp.textContent='nialjja@naver.com'}setTimeout(()=>cp.textContent='메일 주소 복사',2000)});
+
+// home: hero slideshow, crossfades every 5.5s; dots jump, button pauses
+{
+const sl=document.querySelector('.hero .slides');
+if(sl){
+const ims=[...sl.querySelectorAll('img')],dots=[...document.querySelectorAll('.sdot')],cap=document.querySelector('.scap'),pb=document.querySelector('.spause');
+let k=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=i=>{ims[k].classList.remove('on');dots[k].setAttribute('aria-current','false');k=(i+ims.length)%ims.length;ims[k].classList.add('on');dots[k].setAttribute('aria-current','true');cap.textContent=ims[k].dataset.cap};
+const play=()=>{clearInterval(timer);timer=null;if(!paused)timer=setInterval(()=>go(k+1),5500)};
+const setPause=v=>{paused=v;pb.setAttribute('aria-pressed',String(v));pb.setAttribute('aria-label',v?'슬라이드 재생':'슬라이드 멈춤');play()};
+dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);play()}));
+pb.addEventListener('click',()=>setPause(!paused));
+ims.slice(1).forEach(im=>{im.loading='eager'});
+setPause(paused);
+}
+}
